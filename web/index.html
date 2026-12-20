@@ -3,16 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Klarbuild — Web, SEO &amp; Automation aus Deutschland</title>
-  <meta name="description" content="Unabhängiges Studio für schnelle Websites, programmatisches SEO, interaktive Rechner, Telegram-Bots und Python-Automation aus Deutschland. DSGVO-freundlich, ohne Baukasten-Abos.">
+  <title>Klarbuild — Websites, SEO &amp; Telegram-Bots aus Deutschland</title>
+  <meta name="description" content="Schnelle Websites, Landingpages, interaktive Rechner, SEO &amp; Telegram-Bots zum Festpreis ab 190 €. Lokale Schriften (DSGVO), ohne Baukasten-Abo.">
   <meta name="theme-color" content="#7a2436">
   <link rel="canonical" href="https://klarbuild.eu/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Klarbuild">
   <meta property="og:url" content="https://klarbuild.eu/">
-  <meta property="og:title" content="Klarbuild — Web, SEO &amp; Automation">
-  <meta property="og:description" content="Schnelle Websites, programmatisches SEO, Rechner, Telegram-Bots und Python-Automation aus Deutschland.">
+  <meta property="og:title" content="Klarbuild — Websites, SEO &amp; Telegram-Bots aus Deutschland">
+  <meta property="og:description" content="Schnelle Websites, Landingpages, interaktive Rechner, SEO &amp; Telegram-Bots zum Festpreis ab 190 €. Lokale Schriften (DSGVO), ohne Baukasten-Abo.">
   <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Klarbuild — Websites, SEO &amp; Telegram-Bots aus Deutschland">
+  <meta name="twitter:description" content="Schnelle Websites, Landingpages, interaktive Rechner, SEO &amp; Telegram-Bots zum Festpreis ab 190 €. Lokale Schriften (DSGVO), ohne Baukasten-Abo.">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -20,9 +26,49 @@
     "name": "Klarbuild",
     "url": "https://klarbuild.eu/",
     "email": "hallo@klarbuild.eu",
-    "description": "Schnelle statische Websites, programmatisches SEO, interaktive Rechner, Telegram-Bots und Python-Automation.",
-    "areaServed": ["DE", "EU"],
-    "availableLanguage": ["de", "en", "ru"]
+    "priceRange": "€190–€1,000+",
+    "description": "Unabhängiges Studio für schnelle Websites, programmatisches SEO, interaktive Rechner, Telegram-Bots und Python-Automatisierung zum Festpreis.",
+    "areaServed": [
+      { "@type": "Country", "name": "Germany" },
+      { "@type": "Place", "name": "European Union" }
+    ],
+    "availableLanguage": ["de", "en", "ru"],
+    "sameAs": ["https://t.me/klarbuild"],
+    "knowsAbout": [
+      "Webentwicklung",
+      "Technisches SEO",
+      "Programmatisches SEO",
+      "Interaktive Rechner",
+      "Telegram-Bots",
+      "Python-Automatisierung"
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Festpreis-Pakete",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "name": "Landingpage & Business-Website",
+          "price": "350",
+          "priceCurrency": "EUR",
+          "url": "https://klarbuild.eu/#services"
+        },
+        {
+          "@type": "Offer",
+          "name": "Rechner, Quiz & Website-Anpassungen",
+          "price": "190",
+          "priceCurrency": "EUR",
+          "url": "https://klarbuild.eu/#services"
+        },
+        {
+          "@type": "Offer",
+          "name": "Telegram-Bots & Autoposting",
+          "price": "320",
+          "priceCurrency": "EUR",
+          "url": "https://klarbuild.eu/#services"
+        }
+      ]
+    }
   }
   </script>
   <link rel="stylesheet" href="fonts/fonts.css">
@@ -1377,7 +1423,7 @@
     .service-rows { border-top: 1px solid var(--ink); }
     .service-row {
       display: grid;
-      grid-template-columns: 44px minmax(220px, 0.9fr) minmax(0, 1.5fr) 130px;
+      grid-template-columns: 44px minmax(220px, 0.9fr) minmax(0, 1.5fr) 152px;
       gap: 22px;
       align-items: baseline;
       padding: 22px 10px;
@@ -2233,7 +2279,7 @@
         <a href="#process" data-i18n="nav_process">Ablauf</a>
       </nav>
       <div class="topbar-actions">
-        <div class="lang-switch" role="group" aria-label="Language">
+        <div class="lang-switch" role="group" aria-label="Sprache" data-i18n-aria="aria_lang">
           <button type="button" class="lang-btn" data-lang="de" aria-pressed="true">DE</button>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
           <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
@@ -2249,8 +2295,8 @@
         <div class="hero-grid">
           <div>
             <div class="eyebrow" data-i18n="hero_eyebrow">Deutschland · Unabhängiges Web-Studio</div>
-            <h1 id="hero-title">Schnelle Websites, <em>sauberes SEO</em> &amp; Automation ohne Ballast.</h1>
-            <p class="hero-sub" data-i18n="hero_sub">Ich konzipiere und baue schlanke Landingpages, mehrsprachige SEO-Portale, interaktive Rechner, Telegram-Bots und Python-Werkzeuge. Mit lokalen Schriften für deutsche DSGVO-Anforderungen und Betrieb auf Cloudflare oder VPS.</p>
+            <h1 id="hero-title">Schnelle Websites, <em>sauberes SEO</em> &amp; Automatisierung ohne Ballast.</h1>
+            <p class="hero-sub" data-i18n="hero_sub">Ich konzipiere und baue schlanke Landingpages, mehrsprachige SEO-Portale, interaktive Rechner, Telegram-Bots und Python-Tools. Mit lokalen Schriften (DSGVO-freundlich) und Betrieb auf Cloudflare oder einem VPS.</p>
             <div class="hero-cta">
               <a class="btn btn-primary" href="#calculator" data-i18n="hero_cta_calc">Preis berechnen →</a>
               <a class="btn btn-secondary" href="#projects" data-i18n="hero_cta_1">Ausgewählte Arbeiten</a>
@@ -2264,7 +2310,7 @@
             </div>
           </div>
 
-          <aside class="dossier" aria-label="Kurzprofil">
+          <aside class="dossier" aria-label="Kurzprofil" data-i18n-aria="aria_dossier">
             <div class="dossier-head">
               <span data-i18n="dos_head">Studio-Dossier</span>
               <span class="live-pill"><i class="pulse-dot" aria-hidden="true"></i><span data-i18n="dos_status">Verfügbar</span></span>
@@ -2283,7 +2329,7 @@
                 <span class="dossier-val" data-i18n="dos_v3">Web, SEO, Bots &amp; CRM</span>
               </div>
               <div class="dossier-row">
-                <span class="dossier-key" data-i18n="dos_k4">Laufzeit</span>
+                <span class="dossier-key" data-i18n="dos_k4">Lieferzeit</span>
                 <span class="dossier-val" data-i18n="dos_v4">2–5 Werktage</span>
               </div>
               <div class="dossier-row">
@@ -2312,11 +2358,11 @@
           </div>
           <div class="ledger-item">
             <div class="ledger-num" data-count="4" data-pad="2">04</div>
-            <div class="ledger-label" data-i18n="m3">Umgesetzte UI- &amp; SEO-Sprachen: DE, EN, RU, UK</div>
+            <div class="ledger-label" data-i18n="m3">Sprachen für Interface &amp; SEO: DE, EN, RU, UK</div>
           </div>
           <div class="ledger-item">
             <div class="ledger-num"><em style="font-style:normal;" data-count="0">0</em><span>€</span></div>
-            <div class="ledger-label" data-i18n="m4">Laufende Gebühren für Baukasten oder schweres CMS</div>
+            <div class="ledger-label" data-i18n="m4">Laufende Gebühren für Baukasten oder träges CMS</div>
           </div>
         </div>
       </div>
@@ -2332,13 +2378,13 @@
         <div class="section-head reveal">
           <div>
             <div class="section-kicker" data-i18n="proj_kicker">Ausgewählte Referenzen</div>
-            <h2 data-i18n="proj_title">Eigene Portale, Bots &amp; Werkzeuge</h2>
+            <h2 data-i18n="proj_title">Eigene Portale, Bots &amp; Tools</h2>
             <p class="section-desc" data-i18n="proj_desc">Jedes Projekt hat ein eigenes Design und einen eigenen Zweck — klicken Sie direkt in die Vorschauen, um die interaktiven Funktionen auszuprobieren.</p>
           </div>
-          <div class="filters" role="group" aria-label="Filter">
+          <div class="filters" role="group" aria-label="Filter" data-i18n-aria="aria_filter">
             <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-i18n="f_all">Alle (5)</button>
             <button type="button" class="filter-btn" data-filter="web" aria-pressed="false" data-i18n="f_web">Websites &amp; SEO</button>
-            <button type="button" class="filter-btn" data-filter="auto" aria-pressed="false" data-i18n="f_auto">Bots &amp; Automation</button>
+            <button type="button" class="filter-btn" data-filter="auto" aria-pressed="false" data-i18n="f_auto">Bots &amp; Automatisierung</button>
             <button type="button" class="filter-btn" data-filter="tools" aria-pressed="false" data-i18n="f_tools">CRM &amp; Tools</button>
           </div>
         </div>
@@ -2358,10 +2404,10 @@
                 </div>
                 <div class="ts-controls">
                   <span class="ts-label" data-i18n="ts_hh">Haushalt:</span>
-                  <div class="ts-seg" role="group" aria-label="Haushaltsgröße">
-                    <button type="button" data-ts-kwh="2000" aria-pressed="false">1 P · 2.000 kWh</button>
-                    <button type="button" data-ts-kwh="3200" aria-pressed="true">2 P · 3.200 kWh</button>
-                    <button type="button" data-ts-kwh="4500" aria-pressed="false">4 P · 4.500 kWh</button>
+                  <div class="ts-seg" role="group" aria-label="Haushaltsgröße" data-i18n-aria="aria_hh">
+                    <button type="button" data-ts-kwh="2000" aria-pressed="false" data-i18n="ts_opt1">1 P · 2.000 kWh</button>
+                    <button type="button" data-ts-kwh="3200" aria-pressed="true" data-i18n="ts_opt2">2 P · 3.200 kWh</button>
+                    <button type="button" data-ts-kwh="4500" aria-pressed="false" data-i18n="ts_opt3">4 P · 4.500 kWh</button>
                   </div>
                 </div>
                 <div class="ts-bar-row">
@@ -2381,7 +2427,7 @@
                 <div class="ts-saving">
                   <div>
                     <small data-i18n="ts_save_lbl">Mögliche Ersparnis</small>
-                    <strong id="ts-save-val">–384 €/Jahr</strong>
+                    <strong id="ts-save-val">384 €/Jahr</strong>
                   </div>
                   <span class="ts-saving-pill">33 HTML · DE</span>
                 </div>
@@ -2393,7 +2439,7 @@
                 <span class="badge">Deutsch (DE)</span>
               </div>
               <h3 class="case-title" data-i18n="p3_title">TarifStart — deutsches Vergleichsportal für Haushaltskosten</h3>
-              <p class="case-desc" data-i18n="p3_desc">Schlankes Informations- und Vergleichsportal für Strom, Gas, Internet und Mobilfunk mit eigenständigem Design auf einem wiederverwendbaren Python-Generator.</p>
+              <p class="case-desc" data-i18n="p3_desc">Fokussiertes Informations- und Vergleichsportal für Strom, Gas, Internet und Mobilfunk mit eigenständigem Design auf einem wiederverwendbaren Python-Generator.</p>
               <ul class="case-list" data-i18n-list="p3_list">
                 <li>33 HTML-Dateien (21 Inhalts-/Rechtsseiten + 11 <code>/go/</code>-Weiterleitungen): <em>Stromkostenrechner</em>, <em>Internet-Tarif-Finder</em>, <em>Umzugs-Checkliste</em></li>
                 <li>Zentrale Angebotsdatei (<code>data/offers.json</code>) steuert Links auf mehreren Domains und Bots gleichzeitig</li>
@@ -2485,7 +2531,7 @@
               <div class="pp-app">
                 <div class="pp-top">
                   <span class="pp-title">popunktam.eu · Matcher</span>
-                  <span class="pp-progress" id="pp-progress">2 / 3 ready</span>
+                  <span class="pp-progress" id="pp-progress">2 / 3 bereit</span>
                 </div>
                 <div class="pp-bar"><div class="pp-bar-fill" id="pp-bar-fill"></div></div>
                 <div class="pp-checks">
@@ -2516,9 +2562,9 @@
                 <span class="badge badge-accent">Cloudflare Workers</span>
               </div>
               <h3 class="case-title" data-i18n="p1_title">Po Punktam — Tool-Finder &amp; EU-Ratgeber für Kleinunternehmen</h3>
-              <p class="case-desc" data-i18n="p1_desc">Praxisorientiertes Web-Portal für Dienstleister in Europa: Software-Matcher, Checklisten, Kundenskripte, 5 Länderseiten und automatisierter Telegram-Kanal.</p>
+              <p class="case-desc" data-i18n="p1_desc">Praktisches Web-Portal für Dienstleister in Europa: Auswahlhilfe für Software, Checklisten, Kundenskripte, 5 Länderseiten und automatisierter Telegram-Kanal.</p>
               <ul class="case-list" data-i18n-list="p1_list">
-                <li>3-Fragen-Matcher, filterbare Tabelle (18 Tools), 8 Checklisten mit <code>localStorage</code> und sauberer PDF-Druckansicht</li>
+                <li>Auswahlhilfe in 3 Fragen, filterbare Tabelle (18 Tools), 8 Checklisten mit <code>localStorage</code> und sauberer PDF-Druckansicht</li>
                 <li>5 statische Länder-SEO-Seiten (Python-Skript), <code>JSON-LD</code>, <code>sitemap.xml</code>, 18 <code>/go/&lt;id&gt;</code>-Weiterleitungen</li>
                 <li>Lokal gehostete Schriften (DSGVO), Vorlage für <code>Impressum (§ 5 DDG)</code>, GitHub-Actions-Autoposter &amp; 1200×675 PNG-Karten</li>
               </ul>
@@ -2599,16 +2645,16 @@
               <div class="crm-win">
                 <div class="crm-head">
                   <span style="font-family:var(--mono);font-size:10px;font-weight:600;color:#4a4238;">127.0.0.1 · mini-crm</span>
-                  <div class="crm-tabs" role="group" aria-label="CRM view">
-                    <button type="button" data-crm="focus" aria-pressed="true">Fokus</button>
-                    <button type="button" data-crm="net" aria-pressed="false">Netzwerke</button>
-                    <button type="button" data-crm="all" aria-pressed="false">Alle 23</button>
+                  <div class="crm-tabs" role="group" aria-label="CRM view" data-i18n-aria="aria_crm">
+                    <button type="button" data-crm="focus" aria-pressed="true" data-i18n="crm_tab_focus">Fokus</button>
+                    <button type="button" data-crm="net" aria-pressed="false" data-i18n="crm_tab_net">Netzwerke</button>
+                    <button type="button" data-crm="all" aria-pressed="false" data-i18n="crm_tab_all">Alle 23</button>
                   </div>
                 </div>
                 <div class="crm-stats-strip">
-                  <div class="crm-stat"><strong>23</strong><span>Programme</span></div>
-                  <div class="crm-stat"><strong>3</strong><span>Sprachen</span></div>
-                  <div class="crm-stat"><strong style="color:var(--sage);">0 €</strong><span>Cloud-Abo</span></div>
+                  <div class="crm-stat"><strong>23</strong><span data-i18n="crm_s1">Programme</span></div>
+                  <div class="crm-stat"><strong>3</strong><span data-i18n="crm_s2">Sprachen</span></div>
+                  <div class="crm-stat"><strong style="color:var(--sage);" id="crm-stat-zero">0 €</strong><span data-i18n="crm_s3">Cloud-Abo</span></div>
                 </div>
                 <div class="crm-table" id="crm-table"></div>
                 <div class="crm-foot">
@@ -2664,7 +2710,7 @@
           <div class="principle reveal">
             <span class="principle-num">03 / TEMPO</span>
             <h3 data-i18n="princ3_t">Tempo &amp; Klartext</h3>
-            <p data-i18n="princ3_p">Keine monatelangen Agenturprozesse: klares schriftliches Briefing, feste Zeitschiene, frühe Live-Vorschau und direkte Kommunikation auf DE, EN oder RU.</p>
+            <p data-i18n="princ3_p">Keine monatelangen Agenturprozesse: klares schriftliches Briefing, feste Zeitschiene, frühe Live-Vorschau und direkte Abstimmung auf Deutsch, Englisch oder Russisch.</p>
           </div>
         </div>
       </div>
@@ -2685,19 +2731,19 @@
             <span class="service-idx">01</span>
             <h3 data-i18n="s1_t">Landingpage &amp; Business-Website</h3>
             <p data-i18n="s1_p">Mobile Website mit Anfrageformular, Basis-SEO, lokalen Schriften (DSGVO) und Cloudflare-Launch — ohne Baukasten-Abos.</p>
-            <span class="service-time" data-i18n="s1_d">ab 350 € · 2–4 T.</span>
+            <span class="service-time" data-i18n="s1_d">ab 350 € · 2–4 WT</span>
           </div>
           <div class="service-row reveal">
             <span class="service-idx">02</span>
             <h3 data-i18n="s2_t">Rechner, Quiz &amp; schnelle Anpassungen</h3>
             <p data-i18n="s2_p">Interaktive Preis-/Tarif-Rechner, Checklisten mit PDF-Druck sowie gezielte Verbesserungen an Ihrer bestehenden Website.</p>
-            <span class="service-time" data-i18n="s2_d">ab 190 € · 1–2 T.</span>
+            <span class="service-time" data-i18n="s2_d">ab 190 € · 1–2 WT</span>
           </div>
           <div class="service-row reveal">
             <span class="service-idx">03</span>
             <h3 data-i18n="s3_t">Telegram-Bots &amp; Autoposting</h3>
             <p data-i18n="s3_p">Python/SQLite-Bots für Anfragen und Menüs, automatische Kanal-Posts mit PNG-Karten und startklarer Server-Launch.</p>
-            <span class="service-time" data-i18n="s3_d">ab 320 € · 2–4 T.</span>
+            <span class="service-time" data-i18n="s3_d">ab 320 € · 2–4 WT</span>
           </div>
         </div>
       </div>
@@ -2710,16 +2756,16 @@
           <div>
             <div class="section-kicker" data-i18n="calc_kicker">Interaktiver Preisrechner</div>
             <h2 data-i18n="calc_title">Projekt zusammenstellen &amp; Preis sofort sehen</h2>
-            <p class="section-desc" data-i18n="calc_desc">Wählen Sie per Checkbox genau die Bausteine aus, die Sie brauchen. Der geschätzte Festpreis und die Laufzeit aktualisieren sich live — mit einem Klick übernehmen Sie die Auswahl in die Anfrage.</p>
+            <p class="section-desc" data-i18n="calc_desc">Wählen Sie Ihr Paket und optionale Extras — ohne versteckte Gebühren für Formular, Basis-SEO oder Launch. Mit einem Klick übernehmen Sie die Auswahl direkt in die Anfrage.</p>
           </div>
         </div>
 
-        <div class="calc-presets" role="group" aria-label="Schnellauswahl">
+        <div class="calc-presets" role="group" aria-label="Schnellauswahl" data-i18n-aria="aria_presets">
           <span class="calc-presets-label" data-i18n="calc_presets_lbl">Schnellwahl:</span>
           <button type="button" class="preset-btn" data-preset="landing" data-i18n="pre_landing">Landingpage (350 €)</button>
           <button type="button" class="preset-btn" data-preset="business" data-i18n="pre_business">Business + Rechner (740 €)</button>
           <button type="button" class="preset-btn" data-preset="bot" data-i18n="pre_bot">Bot + Autoposting (470 €)</button>
-          <button type="button" class="preset-btn" data-preset="widget" data-i18n="pre_widget">Rechner / Fix (190 €)</button>
+          <button type="button" class="preset-btn" data-preset="widget" data-i18n="pre_widget">Rechner / Anpassung (190 €)</button>
           <button type="button" class="preset-btn preset-reset" data-preset="clear" data-i18n="pre_clear">Zurücksetzen</button>
         </div>
 
@@ -2728,7 +2774,7 @@
             <!-- Dynamically rendered from CALCULATOR_CONFIG -->
           </div>
 
-          <aside class="calc-summary" aria-live="polite" aria-label="Kostenschätzung">
+          <aside class="calc-summary" aria-live="polite" aria-label="Kostenschätzung" data-i18n-aria="aria_summary">
             <div class="summary-head">
               <span data-i18n="sum_head">Ihre Schätzung</span>
               <span class="summary-count" id="summary-count">0 ausgewählt</span>
@@ -2771,7 +2817,7 @@
           </div>
           <div class="step-item reveal">
             <div class="step-roman">III.</div>
-            <h3 data-i18n="st3_t">Umsetzung &amp; QA</h3>
+            <h3 data-i18n="st3_t">Umsetzung &amp; Qualitätscheck</h3>
             <p data-i18n="st3_p">Mobile Darstellung, lokale Schriften, SEO-Strukturdaten, Linkprüfung und schnelle Ladezeiten.</p>
           </div>
           <div class="step-item reveal">
@@ -2807,7 +2853,7 @@
             </div>
           </div>
           <div class="stack-col reveal">
-            <h3 data-i18n="stk2">Backend &amp; Automation</h3>
+            <h3 data-i18n="stk2">Backend &amp; Automatisierung</h3>
             <div class="tags">
               <span class="tag">Python 3.9+ (stdlib)</span>
               <span class="tag">SQLite</span>
@@ -2840,7 +2886,7 @@
         <div class="contact-shell reveal">
           <div class="contact-left">
             <div class="section-kicker" data-i18n="c_kicker">Projekt starten</div>
-            <h2 data-i18n="c_title">Projekt, Anpassung oder Bot geplant?</h2>
+            <h2 data-i18n="c_title">Website, Rechner oder Bot geplant?</h2>
             <p data-i18n="c_desc">Schreiben Sie kurz, was entstehen soll und bis wann. Sie erhalten eine konkrete Einschätzung mit Zeitplan und Festpreis innerhalb von 24 Stunden.</p>
             <div class="contact-rows">
               <div class="contact-row">
@@ -2907,7 +2953,7 @@
 
               <div class="form-grid field-row-space">
                 <div class="field">
-                  <label for="f-budget" data-i18n="lbl_budget">Rahmen / Budget</label>
+                  <label for="f-budget" data-i18n="lbl_budget">Budgetrahmen</label>
                   <select id="f-budget" name="budget">
                     <option value="" data-i18n="bud_opt0">Noch offen / nach Beratung</option>
                     <option value="< 300 €" data-i18n="bud_opt1">Bis 300 €</option>
@@ -2939,9 +2985,9 @@
               <div class="form-error" id="form-error" role="alert" hidden></div>
 
               <div class="form-submit-row">
-                <button type="submit" class="btn btn-primary" id="btn-submit" data-i18n="form_submit">Anfrage vorbereiten &amp; senden →</button>
+                <button type="submit" class="btn btn-primary" id="btn-submit" data-i18n="form_submit">Anfrage erstellen →</button>
               </div>
-              <p class="form-hint" id="form-mode-hint" data-i18n="form_hint_local">Hinweis: Ohne aktives Backend erstellt das Formular eine fertige Anfrage für E-Mail (mailto) oder Telegram-Kopie.</p>
+              <p class="form-hint" id="form-mode-hint" data-i18n="form_hint_local">Datenschutz-Tipp: Ihre Eingaben verlassen den Browser erst beim Absenden — es wird direkt ein fertiger Text für E-Mail oder Telegram erstellt.</p>
             </form>
 
             <div class="form-success" id="form-success" hidden>
@@ -2956,7 +3002,7 @@
             </div>
           </div>
         </div>
-        <p class="contact-note" data-i18n="c_note">Direkter Kontakt: Antwort in der Regel innerhalb eines Werktags per E-Mail oder Telegram (@klarbuild). Alle Preise gemäß § 19 UStG ohne Umsatzsteuer.</p>
+        <p class="contact-note" data-i18n="c_note">Direkter Kontakt per E-Mail oder Telegram (@klarbuild) — Antwort in der Regel innerhalb eines Werktags. Preise ohne USt. (§ 19 UStG).</p>
       </div>
     </section>
   </main>
@@ -2972,7 +3018,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>© 2026 <strong id="footer-brand">Klarbuild</strong> · <a href="https://klarbuild.eu/" style="border-bottom:1px solid var(--line-strong);">klarbuild.eu</a> · <span data-i18n="foot_left">Webentwicklung, SEO &amp; Automation</span></span>
+      <span>© 2026 <strong id="footer-brand">Klarbuild</strong> · <a href="https://klarbuild.eu/" style="border-bottom:1px solid var(--line-strong);">klarbuild.eu</a> · <span data-i18n="foot_left">Webentwicklung, SEO &amp; Automatisierung</span></span>
       <span class="mono" style="display:inline-flex;flex-wrap:wrap;gap:14px;">
         <a href="legal.html#impressum" rel="nofollow" data-i18n="foot_imp" style="border-bottom:1px solid var(--line-strong);">Impressum</a>
         <a href="legal.html#privacy" rel="nofollow" data-i18n="foot_priv" style="border-bottom:1px solid var(--line-strong);">Datenschutz</a>
@@ -3072,41 +3118,99 @@
       ].join("")
     };
 
-    const CRM_VIEWS = {
-      focus: [
-        { name: "CHECK24 Partner", status: "Aktiv", cls: "ok", lang: "DE" },
-        { name: "Awin DACH Network", status: "Prüfung", cls: "wait", lang: "DE · EN" },
-        { name: "PartnerStack SaaS", status: "Vorlage", cls: "ready", lang: "EN" },
-        { name: "1&1 / Telekom Direct", status: "Aktiv", cls: "ok", lang: "DE" }
-      ],
-      net: [
-        { name: "Adcell (DE)", status: "Aktiv", cls: "ok", lang: "DE" },
-        { name: "CJ Affiliate EU", status: "Prüfung", cls: "wait", lang: "EN" },
-        { name: "Impact.com", status: "Vorlage", cls: "ready", lang: "DE · EN" },
-        { name: "Digistore24 / Trade", status: "Aktiv", cls: "ok", lang: "DE" }
-      ],
-      all: [
-        { name: "23 Programme in partners.json", status: "CSV", cls: "ok", lang: "DE/EN/RU" },
-        { name: "Gmail-Filter-Generator", status: "1-Klick", cls: "ready", lang: "Auto" },
-        { name: "Follow-up Erinnerungen", status: "Lokal", cls: "wait", lang: "No Cloud" },
-        { name: "Bewerbungsvorlagen", status: "Copy", cls: "ok", lang: "DE/EN/RU" }
-      ]
+    const CRM_VIEWS_I18N = {
+      de: {
+        focus: [
+          { name: "CHECK24 Partner", status: "Aktiv", cls: "ok", lang: "DE" },
+          { name: "Awin DACH Network", status: "Prüfung", cls: "wait", lang: "DE · EN" },
+          { name: "PartnerStack SaaS", status: "Vorlage", cls: "ready", lang: "EN" },
+          { name: "1&1 / Telekom Direct", status: "Aktiv", cls: "ok", lang: "DE" }
+        ],
+        net: [
+          { name: "Adcell (DE)", status: "Aktiv", cls: "ok", lang: "DE" },
+          { name: "CJ Affiliate EU", status: "Prüfung", cls: "wait", lang: "EN" },
+          { name: "Impact.com", status: "Vorlage", cls: "ready", lang: "DE · EN" },
+          { name: "Digistore24 / Trade", status: "Aktiv", cls: "ok", lang: "DE" }
+        ],
+        all: [
+          { name: "23 Programme in partners.json", status: "CSV", cls: "ok", lang: "DE/EN/RU" },
+          { name: "Gmail-Filter-Generator", status: "1-Klick", cls: "ready", lang: "Auto" },
+          { name: "Follow-up-Erinnerungen", status: "Lokal", cls: "wait", lang: "No Cloud" },
+          { name: "Bewerbungsvorlagen", status: "Copy", cls: "ok", lang: "DE/EN/RU" }
+        ]
+      },
+      en: {
+        focus: [
+          { name: "CHECK24 Partner", status: "Active", cls: "ok", lang: "DE" },
+          { name: "Awin DACH Network", status: "Review", cls: "wait", lang: "DE · EN" },
+          { name: "PartnerStack SaaS", status: "Draft", cls: "ready", lang: "EN" },
+          { name: "1&1 / Telekom Direct", status: "Active", cls: "ok", lang: "DE" }
+        ],
+        net: [
+          { name: "Adcell (DE)", status: "Active", cls: "ok", lang: "DE" },
+          { name: "CJ Affiliate EU", status: "Review", cls: "wait", lang: "EN" },
+          { name: "Impact.com", status: "Draft", cls: "ready", lang: "DE · EN" },
+          { name: "Digistore24 / Trade", status: "Active", cls: "ok", lang: "DE" }
+        ],
+        all: [
+          { name: "23 programs in partners.json", status: "CSV", cls: "ok", lang: "DE/EN/RU" },
+          { name: "Gmail filter builder", status: "1-click", cls: "ready", lang: "Auto" },
+          { name: "Follow-up reminders", status: "Local", cls: "wait", lang: "No Cloud" },
+          { name: "Pitch templates", status: "Copy", cls: "ok", lang: "DE/EN/RU" }
+        ]
+      },
+      ru: {
+        focus: [
+          { name: "CHECK24 Partner", status: "Активно", cls: "ok", lang: "DE" },
+          { name: "Awin DACH Network", status: "Проверка", cls: "wait", lang: "DE · EN" },
+          { name: "PartnerStack SaaS", status: "Шаблон", cls: "ready", lang: "EN" },
+          { name: "1&1 / Telekom Direct", status: "Активно", cls: "ok", lang: "DE" }
+        ],
+        net: [
+          { name: "Adcell (DE)", status: "Активно", cls: "ok", lang: "DE" },
+          { name: "CJ Affiliate EU", status: "Проверка", cls: "wait", lang: "EN" },
+          { name: "Impact.com", status: "Шаблон", cls: "ready", lang: "DE · EN" },
+          { name: "Digistore24 / Trade", status: "Активно", cls: "ok", lang: "DE" }
+        ],
+        all: [
+          { name: "23 программы в partners.json", status: "CSV", cls: "ok", lang: "DE/EN/RU" },
+          { name: "Генератор фильтра Gmail", status: "1 клик", cls: "ready", lang: "Auto" },
+          { name: "Напоминания о follow-up", status: "Локально", cls: "wait", lang: "No Cloud" },
+          { name: "Шаблоны заявок", status: "Копия", cls: "ok", lang: "DE/EN/RU" }
+        ]
+      }
     };
+
+    function ruDaysWord(n) {
+      const mod10 = n % 10;
+      const mod100 = n % 100;
+      if (mod10 === 1 && mod100 !== 11) return "день";
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return "дня";
+      return "дней";
+    }
 
     // Full DE / EN / RU dictionary
     const I18N = {
       de: {
-        page_title: `${BRAND_CONFIG.name} — Web, SEO & Automation aus Deutschland`,
-        page_desc: "Unabhängiges Studio für schnelle Websites, programmatisches SEO, interaktive Rechner, Telegram-Bots und Python-Automation aus Deutschland. DSGVO-freundlich, ohne Baukasten-Abos.",
+        og_locale: "de_DE",
+        page_title: `${BRAND_CONFIG.name} — Websites, SEO & Telegram-Bots aus Deutschland`,
+        page_desc: "Schnelle Websites, Landingpages, interaktive Rechner, SEO & Telegram-Bots zum Festpreis ab 190 €. Lokale Schriften (DSGVO), ohne Baukasten-Abo.",
         brand_sub: "Web · SEO · Automation",
+        aria_lang: "Sprache",
+        aria_dossier: "Kurzprofil",
+        aria_filter: "Filter",
+        aria_hh: "Haushaltsgröße",
+        aria_crm: "CRM-Ansicht",
+        aria_presets: "Schnellauswahl",
+        aria_summary: "Kostenschätzung",
         nav_projects: "Projekte",
         nav_services: "Leistungen",
         nav_calc: "Rechner",
         nav_process: "Ablauf",
         nav_cta: "Anfrage",
         hero_eyebrow: "Deutschland · Unabhängiges Web-Studio",
-        hero_title_html: "Schnelle Websites, <em>sauberes SEO</em> &amp; Automation ohne Ballast.",
-        hero_sub: "Ich konzipiere und baue schlanke Landingpages, mehrsprachige SEO-Portale, interaktive Rechner, Telegram-Bots und Python-Werkzeuge. Mit lokalen Schriften für deutsche DSGVO-Anforderungen und Betrieb auf Cloudflare oder VPS.",
+        hero_title_html: "Schnelle Websites, <em>sauberes SEO</em> &amp; Automatisierung ohne Ballast.",
+        hero_sub: "Ich konzipiere und baue schlanke Landingpages, mehrsprachige SEO-Portale, interaktive Rechner, Telegram-Bots und Python-Tools. Mit lokalen Schriften (DSGVO-freundlich) und Betrieb auf Cloudflare oder einem VPS.",
         hero_cta_calc: "Preis berechnen →",
         hero_cta_1: "Ausgewählte Arbeiten",
         hero_cta_pdf: "PDF-Portfolio",
@@ -3121,7 +3225,7 @@
         dos_k2: "Sprachen",
         dos_k3: "Schwerpunkt",
         dos_v3: "Web, SEO, Bots & CRM",
-        dos_k4: "Laufzeit",
+        dos_k4: "Lieferzeit",
         dos_v4: "2–5 Werktage",
         dos_k5: "Abrechnung",
         dos_v5: "Festpreis · ohne USt. (§ 19 UStG)",
@@ -3129,14 +3233,14 @@
         dos_calc_link: "Zum Preisrechner →",
         m1: "Aktive eigene Domains in Deutschland und der EU",
         m2: "Inhalts- & SEO-Seiten (115 HTML inkl. Weiterleitungen)",
-        m3: "Umgesetzte UI- & SEO-Sprachen: DE, EN, RU, UK",
-        m4: "Laufende Gebühren für Baukasten oder schweres CMS",
+        m3: "Sprachen für Interface & SEO: DE, EN, RU, UK",
+        m4: "Laufende Gebühren für Baukasten oder träges CMS",
         proj_kicker: "Ausgewählte Referenzen",
-        proj_title: "Eigene Portale, Bots & Werkzeuge",
+        proj_title: "Eigene Portale, Bots & Tools",
         proj_desc: "Jedes Projekt hat ein eigenes Design und einen eigenen Zweck — klicken Sie direkt in die Vorschauen, um die interaktiven Funktionen auszuprobieren.",
         f_all: "Alle (5)",
         f_web: "Websites & SEO",
-        f_auto: "Bots & Automation",
+        f_auto: "Bots & Automatisierung",
         f_tools: "CRM & Tools",
         hint_try_calc: "● Interaktive Vorschau",
         hint_switch_lang: "● Sprache umschalten",
@@ -3145,18 +3249,30 @@
         hint_views: "● Ansichten testen",
         ts_badge: "Stromkosten-Check",
         ts_hh: "Haushalt:",
+        ts_opt1: "1 P · 2.000 kWh",
+        ts_opt2: "2 P · 3.200 kWh",
+        ts_opt3: "4 P · 4.500 kWh",
+        ts_yr_short: "J",
+        ts_yr_full: "Jahr",
         ts_best: "ÖkoStrom Fix (28 ct/kWh)",
         ts_base: "Grundversorgung (40 ct/kWh)",
         ts_save_lbl: "Mögliche Ersparnis",
+        pp_progress_fmt: (done, total) => `${done} / ${total} bereit`,
         pp_c1: "Buchhaltung & Rechnungen (EU)",
         pp_c2: "Online-Buchung für Kunden",
         pp_c3: "DSGVO & Impressum-Check",
         pp_tools_lbl: "18 Tools · 8 Checklisten",
+        crm_tab_focus: "Fokus",
+        crm_tab_net: "Netzwerke",
+        crm_tab_all: "Alle 23",
+        crm_s1: "Programme",
+        crm_s2: "Sprachen",
+        crm_s3: "Cloud-Abo",
         visit_site: "Website öffnen →",
         stack_label: "Interne Plattform",
         local_tool_label: "Lokales Desktop-Tool",
         p3_title: "TarifStart — deutsches Vergleichsportal für Haushaltskosten",
-        p3_desc: "Schlankes Informations- und Vergleichsportal für Strom, Gas, Internet und Mobilfunk mit eigenständigem Design auf einem wiederverwendbaren Python-Generator.",
+        p3_desc: "Fokussiertes Informations- und Vergleichsportal für Strom, Gas, Internet und Mobilfunk mit eigenständigem Design auf einem wiederverwendbaren Python-Generator.",
         p3_list: [
           "33 HTML-Dateien (21 Inhalts-/Rechtsseiten + 11 <code>/go/</code>-Weiterleitungen): <em>Stromkostenrechner</em>, <em>Internet-Tarif-Finder</em>, <em>Umzugs-Checkliste</em>",
           "Zentrale Angebotsdatei (<code>data/offers.json</code>) steuert Links auf mehreren Domains und Bots gleichzeitig",
@@ -3170,9 +3286,9 @@
           "Telegram-Bot in Python + SQLite (RU/EN/UK), Kanal-Autoposter <code>@germanycheck_de</code>, automatische Pinterest-Grafiken (1000×1500)"
         ],
         p1_title: "Po Punktam — Tool-Finder & EU-Ratgeber für Kleinunternehmen",
-        p1_desc: "Praxisorientiertes Web-Portal für Dienstleister in Europa: Software-Matcher, Checklisten, Kundenskripte, 5 Länderseiten und automatisierter Telegram-Kanal.",
+        p1_desc: "Praktisches Web-Portal für Dienstleister in Europa: Auswahlhilfe für Software, Checklisten, Kundenskripte, 5 Länderseiten und automatisierter Telegram-Kanal.",
         p1_list: [
-          "3-Fragen-Matcher, filterbare Tabelle (18 Tools), 8 Checklisten mit <code>localStorage</code> und sauberer PDF-Druckansicht",
+          "Auswahlhilfe in 3 Fragen, filterbare Tabelle (18 Tools), 8 Checklisten mit <code>localStorage</code> und sauberer PDF-Druckansicht",
           "5 statische Länder-SEO-Seiten (Python-Skript), <code>JSON-LD</code>, <code>sitemap.xml</code>, 18 <code>/go/&lt;id&gt;</code>-Weiterleitungen",
           "Lokal gehostete Schriften (DSGVO), Vorlage für <code>Impressum (§ 5 DDG)</code>, GitHub-Actions-Autoposter &amp; 1200×675 PNG-Karten"
         ],
@@ -3197,50 +3313,50 @@
         princ2_t: "Eigentum statt Abo",
         princ2_p: "Sauberer HTML/CSS/JS- und Python-Code gehört vollständig Ihnen. Hosting auf Cloudflare Static Assets kostet im Regelfall 0 € im Monat.",
         princ3_t: "Tempo & Klartext",
-        princ3_p: "Keine monatelangen Agenturprozesse: klares schriftliches Briefing, feste Zeitschiene, frühe Live-Vorschau und direkte Kommunikation auf DE, EN oder RU.",
+        princ3_p: "Keine monatelangen Agenturprozesse: klares schriftliches Briefing, feste Zeitschiene, frühe Live-Vorschau und direkte Abstimmung auf Deutsch, Englisch oder Russisch.",
         srv_kicker: "Leistungen",
         srv_title: "Klare Pakete zum Festpreis",
         srv_desc: "Abgestimmter Umfang, transparente Dauer und vollständige Übergabe im Git-Repository. Alle Preise gemäß § 19 UStG ohne Umsatzsteuer (Kleinunternehmer).",
         s1_t: "Landingpage & Business-Website",
         s1_p: "Mobile Website mit Anfrageformular, Basis-SEO, lokalen Schriften (DSGVO) und Cloudflare-Launch — ohne Baukasten-Abos.",
-        s1_d: "ab 350 € · 2–4 T.",
+        s1_d: "ab 350 € · 2–4 WT",
         s2_t: "Rechner, Quiz & schnelle Anpassungen",
         s2_p: "Interaktive Preis-/Tarif-Rechner, Checklisten mit PDF-Druck sowie gezielte Verbesserungen an Ihrer bestehenden Website.",
-        s2_d: "ab 190 € · 1–2 T.",
+        s2_d: "ab 190 € · 1–2 WT",
         s3_t: "Telegram-Bots & Autoposting",
         s3_p: "Python/SQLite-Bots für Anfragen und Menüs, automatische Kanal-Posts mit PNG-Karten und startklarer Server-Launch.",
-        s3_d: "ab 320 € · 2–4 T.",
+        s3_d: "ab 320 € · 2–4 WT",
         calc_kicker: "Interaktiver Preisrechner",
         calc_title: "Projekt zusammenstellen & Preis sofort sehen",
-        calc_desc: "Wählen Sie Ihr Paket und optionale Extras — ohne versteckte Gebühren für Formular, Basis-SEO oder Launch. Mit einem Klick geht Ihre Auswahl direkt in die Anfrage.",
+        calc_desc: "Wählen Sie Ihr Paket und optionale Extras — ohne versteckte Gebühren für Formular, Basis-SEO oder Launch. Mit einem Klick übernehmen Sie die Auswahl direkt in die Anfrage.",
         calc_presets_lbl: "Schnellwahl:",
         pre_landing: "Landingpage (350 €)",
         pre_business: "Business + Rechner (740 €)",
         pre_bot: "Bot + Autoposting (470 €)",
-        pre_widget: "Rechner / Fix (190 €)",
+        pre_widget: "Rechner / Anpassung (190 €)",
         pre_clear: "Zurücksetzen",
         calc_groups: {
-          base: "01 · Paket wählen (eins)",
+          base: "01 · Basispaket wählen",
           addons: "02 · Optionale Extras"
         },
         calc_items: {
-          landing: { t: "Landingpage schlüsselfertig", d: "Inkl. Anfrageformular, Basis-SEO, lokalen Schriften (DSGVO) & Cloudflare-Launch." },
+          landing: { t: "Schlüsselfertige Landingpage", d: "Inkl. Anfrageformular, Basis-SEO, lokalen Schriften (DSGVO) & Cloudflare-Launch." },
           multipage: { t: "Business-Website (bis 5 Seiten)", d: "Start, Leistungen, Über mich, Projekte & Kontakt — inkl. Formular, SEO & Launch." },
-          tg_bot: { t: "Telegram-Bot schlüsselfertig", d: "Python + SQLite: Menüs, Anfragen, Benachrichtigungen & fertiger Server-Start." },
-          calc_only: { t: "Rechner, Quiz oder Website-Fix", d: "Interaktives Tool, Checkliste (PDF-Druck) oder gezielte Überarbeitung bestehender Seiten." },
-          calc_addon: { t: "Rechner / Quiz zur Website", d: "Live-Preisrechner, Matcher oder Checkliste mit Speicherung im Browser." },
-          multilang: { t: "Zusätzliche Sprache (+hreflang)", d: "DE / EN / RU / UK mit SEO-Alternativlinks (Einbau fertiger Texte)." },
-          copywriting: { t: "Texte & Seitenstruktur", d: "Klare, verkaufsstarke Texte auf DE, EN oder RU (für Landingpage / bis 5 Blöcke)." },
+          tg_bot: { t: "Schlüsselfertiger Telegram-Bot", d: "Python + SQLite: Menüs, Anfragen, Benachrichtigungen & fertiger Server-Start." },
+          calc_only: { t: "Rechner, Quiz oder Website-Anpassung", d: "Interaktives Tool, Checkliste (PDF-Druck) oder gezielte Überarbeitung bestehender Seiten." },
+          calc_addon: { t: "Rechner / Quiz zur Website", d: "Live-Preisrechner, Auswahlhilfe oder Checkliste mit Zwischenspeicherung im Browser." },
+          multilang: { t: "Zusätzliche Sprache (+hreflang)", d: "DE / EN / RU / UK mit SEO-Alternativlinks (Integration Ihrer fertigen Texte)." },
+          copywriting: { t: "Texte & Seitenstruktur", d: "Klare, überzeugende Texte auf Deutsch, Englisch oder Russisch (Landingpage oder bis zu 5 Sektionen)." },
           autopost: { t: "Autoposting & PNG-Karten", d: "Automatische Posts für Telegram/Social per Zeitplan inkl. passender Grafiken." }
         },
         calc_days_unit: "WT",
         calc_lang_qty: "Sprachen:",
         sum_head: "Ihre Schätzung",
         sum_selected: (n) => `${n} ausgewählt`,
-        sum_empty: "Wählen Sie links ein Paket aus, um Ihren Preis und die Dauer zu sehen.",
+        sum_empty: "Wählen Sie links ein Paket aus, um Preis und voraussichtliche Dauer zu sehen.",
         sum_total_lbl: "Geschätzter Festpreis",
-        sum_days_fmt: (min, max) => `Geschätzte Dauer: ca. ${min}–${max} Werktage`,
-        sum_days_none: "Wählen Sie ein Paket für die Laufzeit",
+        sum_days_fmt: (min, max) => `Voraussichtliche Dauer: ${min}–${max} Werktage`,
+        sum_days_none: "Wählen Sie ein Paket für die Dauer",
         sum_note: "Unverbindliche Schätzung (Dauer ab Erhalt Ihrer Inhalte). Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung). Den verbindlichen Festpreis erhalten Sie innerhalb von 24 Stunden — größere SEO-Portale & Mini-CRMs auf Anfrage.",
         sum_cta: "Mit dieser Auswahl anfragen →",
         sum_copy: "Schätzung kopieren",
@@ -3252,17 +3368,17 @@
         st1_p: "Ziel, Seitenumfang, Sprachen und Termin klären wir schriftlich in einer kompakten Nachricht.",
         st2_t: "Festpreis & Vorschau",
         st2_p: "Klare Vereinbarung (üblicherweise 50/50 oder Meilensteine) sowie frühe Live-Vorschau im Browser.",
-        st3_t: "Umsetzung & QA",
+        st3_t: "Umsetzung & Qualitätscheck",
         st3_p: "Mobile Darstellung, lokale Schriften, SEO-Strukturdaten, Linkprüfung und schnelle Ladezeiten.",
         st4_t: "Launch & Übergabe",
         st4_p: "Veröffentlichung auf Ihrer Domain (Cloudflare / VPS), Quellcode via Git und kurze Anleitung.",
         stk_kicker: "Werkzeugkasten",
         stk_title: "Technologien & Standards",
         stk1: "Frontend & SEO",
-        stk2: "Backend & Automation",
+        stk2: "Backend & Automatisierung",
         stk3: "Infra & Deployment",
         c_kicker: "Projekt starten",
-        c_title: "Projekt, Anpassung oder Bot geplant?",
+        c_title: "Website, Rechner oder Bot geplant?",
         c_desc: "Schreiben Sie kurz, was entstehen soll und bis wann. Sie erhalten eine konkrete Einschätzung mit Zeitplan und Festpreis innerhalb von 24 Stunden.",
         c_trust_loc: "Standort Deutschland / EU",
         form_title: "Anfrageformular",
@@ -3274,7 +3390,7 @@
         ph_name: "Anna Müller",
         lbl_contact: "E-Mail oder Telegram *",
         ph_contact: "name@firma.de / @tg",
-        lbl_budget: "Rahmen / Budget",
+        lbl_budget: "Budgetrahmen",
         bud_opt0: "Noch offen / nach Beratung",
         bud_opt1: "Bis 300 €",
         bud_opt2: "300 – 600 €",
@@ -3287,9 +3403,9 @@
         lbl_message: "Kurzbeschreibung *",
         ph_message: "Was soll entstehen? (z. B. Website für Studio, Rechner, Telegram-Bot, Sprachen, bestehender Link...)",
         consent_html: 'Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung dieser Anfrage verarbeitet werden (<a href="legal.html#privacy" rel="nofollow">Datenschutz</a>).',
-        form_submit: "Anfrage vorbereiten & senden →",
+        form_submit: "Anfrage erstellen →",
         form_submit_api: "Anfrage absenden →",
-        form_hint_local: "Hinweis: Ohne aktives Backend erstellt das Formular eine fertige Anfrage für E-Mail (mailto) oder Telegram-Kopie.",
+        form_hint_local: "Datenschutz-Tipp: Ihre Eingaben verlassen den Browser erst beim Absenden — es wird direkt ein fertiger Text für E-Mail oder Telegram erstellt.",
         form_hint_api: "Ihre Angaben werden verschlüsselt zur Bearbeitung Ihrer Anfrage übermittelt.",
         err_required: "Bitte füllen Sie Name, Kontakt, Kurzbeschreibung und die Datenschutz-Einwilligung aus.",
         err_send: "Versand fehlgeschlagen — nutzen Sie alternativ E-Mail oder Telegram-Kopie.",
@@ -3302,24 +3418,32 @@
         ok_edit: "Bearbeiten",
         copy: "Kopieren",
         copied: "Kopiert",
-        c_note: "Direkter Kontakt: Antwort in der Regel innerhalb eines Werktags per E-Mail oder Telegram (@klarbuild). Alle Preise gemäß § 19 UStG ohne Umsatzsteuer.",
-        foot_left: "Webentwicklung, SEO & Automation",
+        c_note: "Direkter Kontakt per E-Mail oder Telegram (@klarbuild) — Antwort in der Regel innerhalb eines Werktags. Preise ohne USt. (§ 19 UStG).",
+        foot_left: "Webentwicklung, SEO & Automatisierung",
         foot_imp: "Impressum",
         foot_priv: "Datenschutz",
         foot_right: "Lokale Schriften (DSGVO)"
       },
       en: {
-        page_title: `${BRAND_CONFIG.name} — Web, SEO & Automation from Germany`,
-        page_desc: "Independent studio for fast static websites, programmatic SEO, interactive calculators, Telegram bots, and Python automation based in Germany. GDPR-ready, zero CMS bloat.",
+        og_locale: "en_US",
+        page_title: `${BRAND_CONFIG.name} — Fast Websites, SEO & Telegram Bots from Germany`,
+        page_desc: "Fast static websites, landing pages, SEO, calculators & Telegram bots from €190 fixed price. GDPR-ready, self-hosted fonts, no builder fees.",
         brand_sub: "Web · SEO · Automation",
+        aria_lang: "Language",
+        aria_dossier: "Studio summary",
+        aria_filter: "Filter projects",
+        aria_hh: "Household size",
+        aria_crm: "CRM view",
+        aria_presets: "Quick presets",
+        aria_summary: "Cost estimate",
         nav_projects: "Projects",
         nav_services: "Services",
         nav_calc: "Calculator",
         nav_process: "Process",
-        nav_cta: "Inquire",
+        nav_cta: "Get a quote",
         hero_eyebrow: "Germany · Independent Web Studio",
         hero_title_html: "Fast websites, <em>clean SEO</em> &amp; automation without bloat.",
-        hero_sub: "I design and ship lightweight landing pages, multilingual SEO portals, interactive calculators, Telegram bots, and local Python tools. Self-hosted fonts for German GDPR rules, deployed on Cloudflare or VPS.",
+        hero_sub: "I design and ship lightweight landing pages, multilingual SEO portals, interactive calculators, Telegram bots, and local Python tools. Self-hosted fonts to meet German GDPR expectations, deployed on Cloudflare or a VPS.",
         hero_cta_calc: "Estimate price →",
         hero_cta_1: "Selected work",
         hero_cta_pdf: "PDF Portfolio",
@@ -3329,7 +3453,7 @@
         hero_quick_bot: "Telegram bot (€470)",
         dos_head: "Studio Dossier",
         dos_status: "Available",
-        dos_k1: "Base",
+        dos_k1: "Location",
         dos_v1: "Germany / Remote EU",
         dos_k2: "Languages",
         dos_k3: "Focus",
@@ -3340,13 +3464,13 @@
         dos_v5: "Fixed price · no VAT (§ 19 UStG)",
         dos_from_lbl: "Starting from",
         dos_calc_link: "Open calculator →",
-        m1: "Live owned domains across Germany and the EU",
+        m1: "Live, self-owned domains across Germany and the EU",
         m2: "Content & SEO pages (115 HTML incl. redirects)",
         m3: "UI & SEO languages shipped: DE, EN, RU, UK",
-        m4: "Monthly builder or heavy CMS subscription cost",
+        m4: "Monthly site-builder or CMS subscription fees",
         proj_kicker: "Selected references",
         proj_title: "Shipped portals, bots & tools",
-        proj_desc: "Every project has its own visual identity and purpose — click directly inside the live previews to try their interactive controls.",
+        proj_desc: "Each project has its own design and purpose — click inside the previews to test the interactive controls.",
         f_all: "All (5)",
         f_web: "Websites & SEO",
         f_auto: "Bots & Automation",
@@ -3358,13 +3482,25 @@
         hint_views: "● Try views",
         ts_badge: "Electricity Estimator",
         ts_hh: "Household:",
+        ts_opt1: "1 pers. · 2,000 kWh",
+        ts_opt2: "2 pers. · 3,200 kWh",
+        ts_opt3: "4 pers. · 4,500 kWh",
+        ts_yr_short: "yr",
+        ts_yr_full: "yr",
         ts_best: "Eco Fixed (28 ct/kWh)",
         ts_base: "Default utility (40 ct/kWh)",
         ts_save_lbl: "Potential savings",
+        pp_progress_fmt: (done, total) => `${done} / ${total} ready`,
         pp_c1: "Accounting & invoicing (EU)",
         pp_c2: "Online client booking",
         pp_c3: "GDPR & Impressum check",
         pp_tools_lbl: "18 Tools · 8 Checklists",
+        crm_tab_focus: "Focus",
+        crm_tab_net: "Networks",
+        crm_tab_all: "All 23",
+        crm_s1: "Programs",
+        crm_s2: "Languages",
+        crm_s3: "Cloud fee",
         visit_site: "Visit site →",
         stack_label: "Internal platform",
         local_tool_label: "Local desktop tool",
@@ -3387,7 +3523,7 @@
         p1_list: [
           "3-question matcher, filterable 18-tool table, 8 checklists with <code>localStorage</code> and clean PDF print layout",
           "5 static country SEO pages (Python script), <code>JSON-LD</code>, <code>sitemap.xml</code>, 18 <code>/go/&lt;id&gt;</code> redirects",
-          "Self-hosted fonts (GDPR), <code>Impressum (§ 5 DDG)</code> draft, GitHub Actions autoposter &amp; 1200×675 PNG cards"
+          "Self-hosted fonts (GDPR), <code>Impressum (§ 5 DDG)</code> template, GitHub Actions autoposter &amp; 1200×675 PNG cards"
         ],
         p4_title: "Multi-site SSG, VPS monitoring & AI content pipeline",
         p4_desc: "Custom zero-dependency Python static site generator paired with a lean 4 GB VPS stack featuring auto-SSL, analytics, and a private ops bot.",
@@ -3410,10 +3546,10 @@
         princ2_t: "You own the code",
         princ2_p: "Clean HTML/CSS/JS and Python source code belongs entirely to you. Static hosting on Cloudflare Workers typically costs €0/month.",
         princ3_t: "Speed & clarity",
-        princ3_p: "No bloated agency timelines: concise written brief, fixed scope, early live preview, and direct communication in DE, EN, or RU.",
+        princ3_p: "No bloated agency timelines: concise written brief, fixed scope, early live preview, and direct communication in German, English, or Russian.",
         srv_kicker: "Services",
         srv_title: "Fixed-scope packages",
-        srv_desc: "Clear deliverables, realistic turnaround, and clean handover in Git. No VAT charged under German small-business rule (§ 19 UStG).",
+        srv_desc: "Clear deliverables, realistic turnaround, and clean handover in Git. No VAT charged under Germany's small-business rule (§ 19 UStG).",
         s1_t: "Landing page & business site",
         s1_p: "Responsive website with inquiry form, SEO basics, self-hosted GDPR fonts, and Cloudflare launch — zero builder fees.",
         s1_d: "from €350 · 2–4 d",
@@ -3437,13 +3573,13 @@
           addons: "02 · Optional extras"
         },
         calc_items: {
-          landing: { t: "Turnkey landing page", d: "Includes inquiry form, basic SEO, self-hosted GDPR fonts & Cloudflare deploy." },
+          landing: { t: "Turnkey landing page", d: "Includes inquiry form, basic SEO, self-hosted GDPR fonts & Cloudflare launch." },
           multipage: { t: "Business site (up to 5 pages)", d: "Home, services, about, work & contact — form, SEO & launch included." },
-          tg_bot: { t: "Turnkey Telegram bot", d: "Python + SQLite: menus, lead capture, alerts & ready server launch." },
+          tg_bot: { t: "Turnkey Telegram bot", d: "Python + SQLite: menus, lead capture, alerts & turnkey server deployment." },
           calc_only: { t: "Calculator, quiz or site fix", d: "Interactive widget, checklist (PDF print), or targeted updates to an existing site." },
-          calc_addon: { t: "Add calculator / quiz to site", d: "Live estimator, matcher, or checklist with browser save." },
-          multilang: { t: "Extra language (+hreflang)", d: "DE / EN / RU / UK switch with SEO links (using your supplied copy)." },
-          copywriting: { t: "Copy & page structure", d: "Clear conversion copy in DE, EN, or RU (for landing / up to 5 blocks)." },
+          calc_addon: { t: "Add calculator / quiz to site", d: "Live estimator, matcher, or checklist with progress saved in the browser." },
+          multilang: { t: "Extra language (+hreflang)", d: "DE / EN / RU / UK switcher with hreflang SEO links (using your copy)." },
+          copywriting: { t: "Copy & page structure", d: "Clear, conversion-focused copy in DE, EN, or RU (landing page or up to 5 sections)." },
           autopost: { t: "Autoposting & PNG cards", d: "Scheduled Telegram/social posts with auto-generated cover images." }
         },
         calc_days_unit: "d",
@@ -3454,11 +3590,11 @@
         sum_total_lbl: "Estimated fixed price",
         sum_days_fmt: (min, max) => `Estimated turnaround: ~${min}–${max} business days`,
         sum_days_none: "Pick a package for a timeline estimate",
-        sum_note: "Non-binding estimate (timeline starts once content is ready). No VAT charged pursuant to § 19 UStG (Kleinunternehmer). Fixed quote within 24 hours — larger SEO portals & mini-CRMs on request.",
-        sum_cta: "Request quote with selection →",
+        sum_note: "Non-binding estimate (timeline starts once content is ready). No VAT charged under § 19 UStG (German small-business rule). Fixed quote within 24 hours — larger SEO portals & mini-CRMs on request.",
+        sum_cta: "Request quote with this setup →",
         sum_copy: "Copy estimate",
         sum_copied: "Estimate copied ✓",
-        mob_cta: "Inquire →",
+        mob_cta: "Get a quote →",
         pr_kicker: "Process",
         pr_title: "Live in four steps",
         st1_t: "Short brief",
@@ -3468,7 +3604,7 @@
         st3_t: "Build & QA",
         st3_p: "Mobile responsiveness, local fonts, SEO structured data, link checks, and fast load times.",
         st4_t: "Launch & handover",
-        st4_p: "Deploy to your domain (Cloudflare / VPS), Git repository handover, and concise editing guide.",
+        st4_p: "Deployment to your domain (Cloudflare / VPS), Git repository handover, and concise editing guide.",
         stk_kicker: "Toolbox",
         stk_title: "Technologies & standards",
         stk1: "Frontend & SEO",
@@ -3495,36 +3631,44 @@
         bud_opt4: "€1,000+",
         lbl_timeline: "Timeline",
         tl_flex: "Flexible (2–4 weeks)",
-        tl_soon: "Soon (1–2 weeks)",
+        tl_soon: "Within 1–2 weeks",
         tl_urgent: "Urgent (Express)",
         lbl_message: "Project summary *",
         ph_message: "What are we building? (e.g. studio site, calculator, Telegram bot, languages, current URL...)",
-        consent_html: 'I agree that my details may be processed to handle this inquiry (<a href="legal.html#privacy" rel="nofollow">Privacy Policy</a>).',
-        form_submit: "Prepare & send inquiry →",
+        consent_html: 'I agree that my details may be processed to handle this inquiry (<a href="legal.html#privacy" rel="nofollow">Privacy Policy, DE</a>).',
+        form_submit: "Prepare inquiry →",
         form_submit_api: "Send inquiry →",
-        form_hint_local: "Note: Without a live backend configured, submitting generates a ready-to-send email (mailto) and a copyable Telegram brief.",
+        form_hint_local: "Privacy-first form: nothing is stored on a server. Submitting prepares a ready-to-send email draft or copyable Telegram brief.",
         form_hint_api: "Your details are sent securely solely to reply to your inquiry.",
         err_required: "Please fill in your name, contact, summary, and accept the privacy notice.",
         err_send: "Delivery failed — please use email or copy the brief for Telegram.",
         ok_title: "Your brief is ready to send",
         ok_desc: "Review your summary below and send it in one click via email or copy it straight into Telegram.",
         ok_title_api: "Thanks — inquiry received!",
-        ok_desc_api: "I usually reply within 24 hours with a concrete scope and fixed quote.",
+        ok_desc_api: "I usually reply within 24 hours with a clear scope and fixed quote.",
         ok_mailto: "Send via email →",
         ok_copy: "Copy brief",
         ok_edit: "Edit",
         copy: "Copy",
         copied: "Copied",
-        c_note: "Direct contact: replies typically within one business day via email or Telegram (@klarbuild). No VAT charged under § 19 UStG (Kleinunternehmer).",
+        c_note: "Direct contact via email or Telegram (@klarbuild) — replies typically within one business day. No VAT charged (§ 19 UStG).",
         foot_left: "Web development, SEO & automation",
-        foot_imp: "Impressum",
-        foot_priv: "Privacy",
+        foot_imp: "Impressum (DE)",
+        foot_priv: "Privacy (DE)",
         foot_right: "Local fonts (GDPR)"
       },
       ru: {
-        page_title: `${BRAND_CONFIG.name} — сайты, SEO и автоматизация из Германии`,
-        page_desc: "Независимая студия быстрых сайтов, программного SEO, интерактивных калькуляторов, Telegram-ботов и автоматизации на Python. DSGVO-готовые решения без ежемесячных подписок.",
+        og_locale: "ru_RU",
+        page_title: `${BRAND_CONFIG.name} — сайты, SEO и Telegram-боты под ключ | Германия`,
+        page_desc: "Быстрые сайты, лендинги, калькуляторы, SEO и Telegram-боты под ключ от 190 €. Локальные шрифты (DSGVO), фикс-цена без подписок за конструктор.",
         brand_sub: "Web · SEO · Automation",
+        aria_lang: "Язык",
+        aria_dossier: "Профиль студии",
+        aria_filter: "Фильтр проектов",
+        aria_hh: "Размер домохозяйства",
+        aria_crm: "Вид CRM",
+        aria_presets: "Готовые наборы",
+        aria_summary: "Расчёт стоимости",
         nav_projects: "Проекты",
         nav_services: "Услуги",
         nav_calc: "Калькулятор",
@@ -3541,7 +3685,7 @@
         hero_quick_biz: "Бизнес-сайт (740 €)",
         hero_quick_bot: "Telegram-бот (470 €)",
         dos_head: "Профиль студии",
-        dos_status: "Свободно",
+        dos_status: "Принимаю заказы",
         dos_k1: "Локация",
         dos_v1: "Германия / Remote EU",
         dos_k2: "Языки",
@@ -3553,54 +3697,66 @@
         dos_v5: "Фикс · без НДС (§ 19 UStG)",
         dos_from_lbl: "Старт от",
         dos_calc_link: "К калькулятору →",
-        m1: "Запущенных собственных доменов в Германии и ЕС",
+        m1: "Собственных работающих доменов в Германии и ЕС",
         m2: "Контентных и SEO-страниц (115 HTML с редиректами)",
         m3: "Языка интерфейсов и SEO: DE, EN, RU, UK",
-        m4: "Ежемесячной платы за конструктор или тяжёлую CMS",
+        m4: "Ежемесячной платы за конструктор или громоздкую CMS",
         proj_kicker: "Избранные кейсы",
         proj_title: "Живые порталы, боты и инструменты",
-        proj_desc: "Каждый проект — со своим визуалом и характером: нажимайте прямо внутрь карточек, чтобы покликать калькулятор, языки, чеклист, консоль и CRM.",
+        proj_desc: "У каждого проекта свой дизайн и задача — нажимайте прямо на макеты, чтобы протестировать калькулятор, переключение языков, чек-лист, консоль и CRM.",
         f_all: "Все (5)",
         f_web: "Сайты и SEO",
         f_auto: "Боты и автоматизация",
         f_tools: "CRM и инструменты",
         hint_try_calc: "● Интерактивно",
-        hint_switch_lang: "● Переключи язык",
-        hint_check: "● Отметь пункты",
+        hint_switch_lang: "● Переключите язык",
+        hint_check: "● Отметьте пункты",
         hint_tabs: "● Вкладки консоли",
-        hint_views: "● Переключи вид",
+        hint_views: "● Переключите вид",
         ts_badge: "Расчёт тарифа",
         ts_hh: "Семья:",
+        ts_opt1: "1 чел. · 2 000 кВт·ч",
+        ts_opt2: "2 чел. · 3 200 кВт·ч",
+        ts_opt3: "4 чел. · 4 500 кВт·ч",
+        ts_yr_short: "год",
+        ts_yr_full: "год",
         ts_best: "ÖkoStrom Fix (28 ct/kWh)",
         ts_base: "Базовый тариф (40 ct/kWh)",
-        ts_save_lbl: "Экономия в год",
+        ts_save_lbl: "Экономия",
+        pp_progress_fmt: (done, total) => `${done} / ${total} готово`,
         pp_c1: "Учёт и счета (ЕС)",
         pp_c2: "Онлайн-запись клиентов",
         pp_c3: "Проверка DSGVO и Impressum",
-        pp_tools_lbl: "18 сервисов · 8 чеклистов",
+        pp_tools_lbl: "18 сервисов · 8 чек-листов",
+        crm_tab_focus: "Фокус",
+        crm_tab_net: "Сети",
+        crm_tab_all: "Все 23",
+        crm_s1: "Программ",
+        crm_s2: "Языка",
+        crm_s3: "Подписка",
         visit_site: "Открыть сайт →",
         stack_label: "Внутренняя платформа",
         local_tool_label: "Локальный инструмент",
         p3_title: "TarifStart — немецкий портал сравнения тарифов",
-        p3_desc: "Отдельный бренд на немецком для сравнения электричества, газа, интернета и связи с собственной цветовой темой на общем Python-движке.",
+        p3_desc: "Отдельный бренд на немецком для сравнения электричества, газа, интернета и связи с собственным дизайном на общем Python-генераторе.",
         p3_list: [
           "33 HTML-файла (21 контентная/юр. страница + 11 редиректов <code>/go/</code>): <em>Stromkostenrechner</em>, <em>Internet-Tarif-Finder</em>, <em>Umzugs-Checkliste</em>",
           "Единый реестр офферов (<code>data/offers.json</code>) обновляет ссылки сразу на всех сайтах и в ботах",
-          "Локализованные разделы (<em>Impressum</em>, <em>Datenschutz</em>, <em>Affiliate-Hinweis</em>) и аналитика Umami без cookie-баннера"
+          "Локализованные юридические разделы (<em>Impressum</em>, <em>Datenschutz</em>, <em>Affiliate-Hinweis</em>) и аналитика Umami без cookie-баннера"
         ],
         p2_title: "GermanyCheck — трёхъязычный портал и калькуляторы",
-        p2_desc: "Калькуляторы электричества и интернета, чеклист переезда, 18 гайдов и 24 программные SEO-страницы по 8 городам Германии.",
+        p2_desc: "Калькуляторы электричества и интернета, чек-лист переезда, 18 гайдов и 24 программные SEO-страницы по 8 городам Германии.",
         p2_list: [
           "75 HTML-файлов в сборке (63 контентные/юр. страницы + 11 редиректов <code>/go/</code>)",
           "<code>hreflang</code> + <code>x-default</code>, <code>canonical</code>, <code>JSON-LD</code> (<code>Article</code> + <code>FAQPage</code>), аналитика Umami без cookies",
           "Telegram-бот на Python + SQLite (RU/EN/UK), автопостинг в <code>@germanycheck_de</code>, генератор Pinterest-карточек (1000×1500)"
         ],
-        p1_title: "«По пунктам» — подборщик инструментов для малого бизнеса в ЕС",
+        p1_title: "«По пунктам» — подбор инструментов для малого бизнеса в ЕС",
         p1_desc: "Справочник для русскоязычных мастеров в Европе: подбор программ, чек-листы, скрипты, 5 страниц стран и Telegram-экосистема.",
         p1_list: [
-          "Подборщик за 3 вопроса, фильтруемая таблица (18 программ), 8 чек-листов с <code>localStorage</code> и печатью в PDF",
+          "Подбор за 3 вопроса, таблица с фильтрами (18 сервисов), 8 чек-листов с <code>localStorage</code> и печатью в PDF",
           "5 SEO-страниц стран (Python-генератор), <code>JSON-LD</code>, <code>sitemap.xml</code>, 18 редиректов <code>/go/&lt;id&gt;</code>",
-          "Локальные шрифты (DSGVO), черновик <code>Impressum (§ 5 DDG)</code>, автопостинг через GitHub Actions и PNG-обложки 1200×675"
+          "Локальные шрифты (DSGVO), шаблон <code>Impressum (§ 5 DDG)</code>, автопостинг через GitHub Actions и PNG-обложки 1200×675"
         ],
         p4_title: "Мультисайтовый генератор, мониторинг и AI-контент",
         p4_desc: "Собственный статический генератор на чистом Python и лёгкий VPS-стек на 4 GB RAM с авто-SSL, аналитикой и приватным админ-ботом.",
@@ -3613,29 +3769,29 @@
         p5_desc: "Локальное веб-приложение без облака и подписок: учёт 23 программ, статусы, напоминания, шаблоны заявок и экспорт.",
         p5_list: [
           "Стандартная библиотека Python (<code>server.py</code>), база <code>partners.json</code>, запуск в 1 клик на macOS",
-          "Готовые шаблоны заявок DE / EN / RU с копированием, вкладки <em>Фокус / Сетки / Все</em>",
-          "Экспорт в CSV для Excel и готовый генератор фильтра для Gmail"
+          "Готовые шаблоны заявок DE / EN / RU с копированием, вкладки <em>Фокус / Сети / Все</em>",
+          "Экспорт в CSV для Excel и генератор готового фильтра для Gmail"
         ],
         princ_kicker: "Принципы работы",
         princ_title: "Почему не конструктор?",
         princ1_t: "DSGVO изначально",
-        princ1_p: "Локальные шрифты вместо Google Fonts, без лишних cookies, готовая структура под Impressum (§ 5 DDG) и приватная аналитика Umami.",
+        princ1_p: "Локальные шрифты вместо Google Fonts, работа без лишних cookies, готовая структура для Impressum (§ 5 DDG) и приватная аналитика Umami.",
         princ2_t: "Код в вашей собственности",
         princ2_p: "Чистый HTML/CSS/JS и Python целиком принадлежат вам. Хостинг статики на Cloudflare Workers обычно стоит 0 € в месяц.",
         princ3_t: "Скорость и ясность",
-        princ3_p: "Без долгих агентских процессов: короткий бриф, фиксированный объём, ранний предпросмотр в браузере и прямая связь на DE, EN или RU.",
+        princ3_p: "Без долгих агентских процессов: короткий бриф, фиксированный объём, ранний предпросмотр в браузере и прямая связь на русском, немецком или английском.",
         srv_kicker: "Услуги",
-        srv_title: "Понятные форматы под ключ",
+        srv_title: "Прозрачные пакеты под ключ",
         srv_desc: "Фиксированный объём, реальные сроки и передача всех исходников в Git. Без НДС (§ 19 UStG, Kleinunternehmer).",
         s1_t: "Лендинг и сайт для бизнеса",
         s1_p: "Адаптивный сайт с формой заявки, базовым SEO, локальными шрифтами (DSGVO) и запуском на Cloudflare — без подписок за конструктор.",
-        s1_d: "от 350 € · 2–4 д.",
+        s1_d: "от 350 € · 2–4 дн.",
         s2_t: "Калькуляторы, квизы и правки",
         s2_p: "Интерактивные расчёты цены и тарифов, чек-листы с печатью в PDF и точечные доработки готового сайта.",
-        s2_d: "от 190 € · 1–2 д.",
+        s2_d: "от 190 € · 1–2 дн.",
         s3_t: "Telegram-боты и автопостинг",
         s3_p: "Боты на Python/SQLite для заявок и меню, автопостинг в канал с PNG-карточками и готовый запуск на сервере.",
-        s3_d: "от 320 € · 2–4 д.",
+        s3_d: "от 320 € · 2–4 дн.",
         calc_kicker: "Интерактивный калькулятор",
         calc_title: "Выберите пакет и сразу увидите цену",
         calc_desc: "Выберите основу и при желании добавьте опции — форма заявки, базовое SEO и запуск уже включены. Одним кликом расчёт перенесётся в заявку.",
@@ -3643,7 +3799,7 @@
         pre_landing: "Лендинг (350 €)",
         pre_business: "Бизнес + калькулятор (740 €)",
         pre_bot: "Бот + автопостинг (470 €)",
-        pre_widget: "Калькулятор / фикс (190 €)",
+        pre_widget: "Калькулятор / правки (190 €)",
         pre_clear: "Сбросить",
         calc_groups: {
           base: "01 · Выберите один пакет",
@@ -3654,20 +3810,20 @@
           multipage: { t: "Сайт для бизнеса (до 5 стр.)", d: "Главная, услуги, о проекте, кейсы и контакты — форма, SEO и запуск включены." },
           tg_bot: { t: "Telegram-бот под ключ", d: "Python + SQLite: меню, сбор заявок, уведомления и готовый запуск на сервере." },
           calc_only: { t: "Калькулятор, квиз или правки", d: "Интерактивный виджет, чек-лист (PDF) или доработка существующего сайта." },
-          calc_addon: { t: "Калькулятор / квиз к сайту", d: "Живой расчёт цены, подборщик или чек-лист с сохранением в браузере." },
-          multilang: { t: "Дополнительный язык (+hreflang)", d: "DE / EN / RU / UK с SEO-разметкой (интеграция готового текста клиента)." },
-          copywriting: { t: "Тексты и структура страниц", d: "Понятные тексты на DE, EN или RU (для лендинга / до 5 блоков)." },
+          calc_addon: { t: "Калькулятор / квиз к сайту", d: "Живой расчёт цены, подбор или чек-лист с сохранением в браузере." },
+          multilang: { t: "Дополнительный язык (+hreflang)", d: "DE / EN / RU / UK с SEO-разметкой (интеграция ваших готовых текстов)." },
+          copywriting: { t: "Тексты и структура страниц", d: "Понятные тексты на DE, EN или RU (для лендинга или до 5 блоков)." },
           autopost: { t: "Автопостинг и PNG-карточки", d: "Публикация в Telegram/соцсети по расписанию с автоматическими обложками." }
         },
-        calc_days_unit: "д.",
+        calc_days_unit: "дн.",
         calc_lang_qty: "Языков:",
         sum_head: "Ваш расчёт",
         sum_selected: (n) => `Выбрано: ${n}`,
         sum_empty: "Выберите пакет слева, чтобы увидеть цену и примерный срок.",
-        sum_total_lbl: "Ориентировочный фикс",
-        sum_days_fmt: (min, max) => `Примерный срок: ~${min}–${max} раб. дней`,
+        sum_total_lbl: "Предварительная стоимость",
+        sum_days_fmt: (min, max) => `Примерный срок: ${min}–${max} раб. ${ruDaysWord(max)}`,
         sum_days_none: "Выберите пакет для расчёта срока",
-        sum_note: "Предварительная оценка (срок считается после получения материалов). Без НДС — § 19 UStG (Kleinunternehmer). Точную фикс-цену пришлю за 24 часа — крупные SEO-порталы и мини-CRM по запросу.",
+        sum_note: "Предварительная оценка (срок считается после получения материалов). Без НДС — § 19 UStG (Kleinunternehmer). Точную фиксированную цену пришлю за 24 часа — крупные SEO-порталы и мини-CRM по запросу.",
         sum_cta: "Оставить заявку с этим расчётом →",
         sum_copy: "Скопировать расчёт",
         sum_copied: "Расчёт скопирован ✓",
@@ -3677,9 +3833,9 @@
         st1_t: "Короткий бриф",
         st1_p: "Согласуем цель, страницы, языки и срок в одном коротком сообщении.",
         st2_t: "Фикс-цена и черновик",
-        st2_p: "Договорённость по оплате (обычно 50/50 или этапы биржи) и ранний рабочий показ в браузере.",
+        st2_p: "Согласуем оплату (обычно 50/50 или через безопасную сделку) и быстро покажу рабочий черновик в браузере.",
         st3_t: "Сборка и проверка",
-        st3_p: "Адаптив под мобильные, локальные шрифты, SEO-разметка, проверка ссылок и скорости.",
+        st3_p: "Адаптивная вёрстка, локальные шрифты, SEO-разметка, проверка ссылок и скорости.",
         st4_t: "Запуск и передача",
         st4_p: "Публикация на вашем домене (Cloudflare / VPS), код в Git и короткая инструкция.",
         stk_kicker: "Инструменты",
@@ -3689,7 +3845,7 @@
         stk3: "Инфраструктура и деплой",
         c_kicker: "Начать проект",
         c_title: "Нужен сайт, доработка или бот?",
-        c_desc: "Напишите коротко задачу и желаемый срок. Отвечу с предложением по решению, срокам и фиксированной цене в течение 24 часов.",
+        c_desc: "Коротко опишите задачу и желаемый срок. В течение 24 часов предложу решение, сроки и фиксированную цену.",
         c_trust_loc: "Германия / ЕС",
         form_title: "Форма заявки",
         form_sub: "Без спама и трекинга — обычно отвечаю в течение рабочего дня.",
@@ -3712,26 +3868,26 @@
         tl_urgent: "Срочно (Express)",
         lbl_message: "Коротко о задаче *",
         ph_message: "Что нужно сделать? (например: сайт для студии, калькулятор, Telegram-бот, языки, ссылка на текущий сайт...)",
-        consent_html: 'Согласен(а) на обработку данных для ответа на эту заявку (<a href="legal.html#privacy" rel="nofollow">Datenschutz</a>).',
-        form_submit: "Сформировать и отправить заявку →",
+        consent_html: 'Я соглашаюсь на обработку данных для ответа на эту заявку (<a href="legal.html#privacy" rel="nofollow">Datenschutz, DE</a>).',
+        form_submit: "Сформировать заявку →",
         form_submit_api: "Отправить заявку →",
-        form_hint_local: "Сейчас без подключённого бэкенда форма собирает готовое письмо (mailto) и текст для копирования в Telegram.",
+        form_hint_local: "Форма без хранения данных на сервере: после нажатия вы получите готовый текст для письма или Telegram.",
         form_hint_api: "Данные отправляются безопасно только для ответа на вашу заявку.",
         err_required: "Заполните, пожалуйста, имя, контакт, описание задачи и отметьте согласие на обработку данных.",
         err_send: "Не удалось отправить — воспользуйтесь почтой или копированием текста для Telegram.",
         ok_title: "Заявка готова к отправке",
         ok_desc: "Проверьте текст ниже — его можно в один клик отправить по почте или скопировать в Telegram.",
         ok_title_api: "Спасибо — заявка отправлена!",
-        ok_desc_api: "Обычно отвечаю в течение 24 часов с предложением по срокам и фикс-цене.",
+        ok_desc_api: "Обычно отвечаю в течение 24 часов: пришлю план, сроки и фиксированную цену.",
         ok_mailto: "Отправить на почту →",
         ok_copy: "Скопировать текст",
         ok_edit: "Изменить",
         copy: "Копировать",
         copied: "Готово",
-        c_note: "Прямой контакт: обычно отвечаю в течение рабочего дня по почте или в Telegram (@klarbuild). Без НДС (§ 19 UStG, Kleinunternehmer).",
+        c_note: "Прямой контакт по почте или в Telegram (@klarbuild) — обычно отвечаю в течение рабочего дня. Без НДС (§ 19 UStG).",
         foot_left: "Веб-разработка, SEO и автоматизация",
-        foot_imp: "Impressum",
-        foot_priv: "Datenschutz",
+        foot_imp: "Impressum (DE)",
+        foot_priv: "Datenschutz (DE)",
         foot_right: "Локальные шрифты (DSGVO)"
       }
     };
@@ -3748,9 +3904,13 @@
     let attachEstimateToForm = true;
     let activePreset = "business";
 
+    let activeCrmView = "focus";
+
     function formatEur(num) {
-      const locale = currentLang === "en" ? "en-IE" : currentLang === "ru" ? "ru-RU" : "de-DE";
-      return `${Math.round(num).toLocaleString(locale)} €`;
+      const rounded = Math.round(num);
+      if (currentLang === "en") return `€${rounded.toLocaleString("en-IE")}`;
+      const locale = currentLang === "ru" ? "ru-RU" : "de-DE";
+      return `${rounded.toLocaleString(locale)} €`;
     }
 
     function getFlatCalcOptions() {
@@ -3959,7 +4119,7 @@
     }
 
     const TICKER_ITEMS = {
-      de: ["DSGVO-konform", "0 € Baukasten-Abo", "Cloudflare Workers", "Programmatisches SEO", "Interaktive Rechner", "Telegram-Bots (Python)", "DE · EN · RU · UK", "Lokale Schriften (WOFF2)"],
+      de: ["DSGVO-freundlich", "0 € Baukasten-Abo", "Cloudflare Workers", "Programmatisches SEO", "Interaktive Rechner", "Telegram-Bots (Python)", "DE · EN · RU · UK", "Lokale Schriften (WOFF2)"],
       en: ["GDPR-ready", "€0 builder fees", "Cloudflare Workers", "Programmatic SEO", "Interactive calculators", "Telegram bots (Python)", "DE · EN · RU · UK", "Self-hosted fonts"],
       ru: ["DSGVO из коробки", "0 € за конструктор", "Cloudflare Workers", "Программное SEO", "Калькуляторы и квизы", "Telegram-боты (Python)", "DE · EN · RU · UK", "Локальные шрифты"]
     };
@@ -3981,12 +4141,26 @@
       document.title = dict.page_title;
       const metaDesc = document.querySelector('meta[name="description"]');
       if (metaDesc) metaDesc.setAttribute("content", dict.page_desc);
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      if (ogTitle) ogTitle.setAttribute("content", dict.page_title);
+      const ogDesc = document.querySelector('meta[property="og:description"]');
+      if (ogDesc) ogDesc.setAttribute("content", dict.page_desc);
+      const ogLoc = document.querySelector('meta[property="og:locale"]');
+      if (ogLoc && dict.og_locale) ogLoc.setAttribute("content", dict.og_locale);
+      const twTitle = document.querySelector('meta[name="twitter:title"]');
+      if (twTitle) twTitle.setAttribute("content", dict.page_title);
+      const twDesc = document.querySelector('meta[name="twitter:description"]');
+      if (twDesc) twDesc.setAttribute("content", dict.page_desc);
       const heroTitle = document.getElementById("hero-title");
       if (heroTitle) heroTitle.innerHTML = dict.hero_title_html;
 
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
         if (typeof dict[key] === "string") el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-aria");
+        if (typeof dict[key] === "string") el.setAttribute("aria-label", dict[key]);
       });
       document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
         const key = el.getAttribute("data-i18n-ph");
@@ -4016,12 +4190,13 @@
       });
 
       const activeTs = document.querySelector("[data-ts-kwh][aria-pressed='true']");
-      if (activeTs) {
-        const kwh = Number(activeTs.getAttribute("data-ts-kwh"));
-        const save = Math.round(kwh * 0.40) - Math.round(kwh * 0.28);
-        document.getElementById("ts-save-val").textContent = `–${save.toLocaleString("de-DE")} €/${lang === "en" ? "yr" : lang === "ru" ? "год" : "Jahr"}`;
-      }
+      if (activeTs) updateTarifPreview(Number(activeTs.getAttribute("data-ts-kwh")));
 
+      const crmZero = document.getElementById("crm-stat-zero");
+      if (crmZero) crmZero.textContent = formatEur(0);
+
+      updatePpProgress();
+      renderCrm(activeCrmView);
       renderTicker(lang);
       renderCalculator();
     }
@@ -4071,19 +4246,23 @@
     });
 
     // Interactive Preview 01: TarifStart mini calculator
+    function updateTarifPreview(kwh) {
+      const dict = I18N[currentLang];
+      const best = Math.round(kwh * 0.28);
+      const base = Math.round(kwh * 0.40);
+      const save = base - best;
+      document.getElementById("ts-best-price").textContent = `${formatEur(best)}/${dict.ts_yr_short}`;
+      document.getElementById("ts-base-price").textContent = `${formatEur(base)}/${dict.ts_yr_short}`;
+      document.getElementById("ts-save-val").textContent = `${formatEur(save)}/${dict.ts_yr_full}`;
+      const maxRef = 1900;
+      document.getElementById("ts-best-bar").style.width = `${Math.min(98, Math.round((best / maxRef) * 100))}%`;
+      document.getElementById("ts-base-bar").style.width = `${Math.min(98, Math.round((base / maxRef) * 100))}%`;
+    }
     document.querySelectorAll("[data-ts-kwh]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const kwh = Number(btn.getAttribute("data-ts-kwh"));
         document.querySelectorAll("[data-ts-kwh]").forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
-        const best = Math.round(kwh * 0.28);
-        const base = Math.round(kwh * 0.40);
-        const save = base - best;
-        document.getElementById("ts-best-price").textContent = `${best.toLocaleString("de-DE")} €/J`;
-        document.getElementById("ts-base-price").textContent = `${base.toLocaleString("de-DE")} €/J`;
-        document.getElementById("ts-save-val").textContent = `–${save.toLocaleString("de-DE")} €/${currentLang === "en" ? "yr" : currentLang === "ru" ? "год" : "Jahr"}`;
-        const maxRef = 1900;
-        document.getElementById("ts-best-bar").style.width = `${Math.min(98, Math.round((best / maxRef) * 100))}%`;
-        document.getElementById("ts-base-bar").style.width = `${Math.min(98, Math.round((base / maxRef) * 100))}%`;
+        updateTarifPreview(kwh);
       });
     });
 
@@ -4105,7 +4284,7 @@
         cb.closest(".pp-check").classList.toggle("checked", cb.checked);
         if (cb.checked) done++;
       });
-      document.getElementById("pp-progress").textContent = `${done} / ${boxes.length} ready`;
+      document.getElementById("pp-progress").textContent = I18N[currentLang].pp_progress_fmt(done, boxes.length);
       document.getElementById("pp-bar-fill").style.width = `${Math.round((done / boxes.length) * 100)}%`;
     }
     document.querySelectorAll(".pp-mini-cb").forEach((cb) => cb.addEventListener("change", updatePpProgress));
@@ -4124,7 +4303,9 @@
 
     // Interactive Preview 05: Mini-CRM tabs
     function renderCrm(view) {
-      const rows = CRM_VIEWS[view] || CRM_VIEWS.focus;
+      activeCrmView = view;
+      const views = CRM_VIEWS_I18N[currentLang] || CRM_VIEWS_I18N.de;
+      const rows = views[view] || views.focus;
       document.getElementById("crm-table").innerHTML = rows.map((r) => `
         <div class="crm-row">
           <span class="crm-name">${r.name}</span>
