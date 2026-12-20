@@ -1,0 +1,1856 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Klarbuild — Web, SEO &amp; Automation aus Deutschland</title>
+  <meta name="description" content="Unabhängiges Studio für schnelle Websites, programmatisches SEO, interaktive Rechner, Telegram-Bots und Python-Automation aus Deutschland. DSGVO-freundlich, ohne Baukasten-Abos.">
+  <meta name="theme-color" content="#7a2436">
+  <link rel="canonical" href="https://klarbuild.eu/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://klarbuild.eu/">
+  <meta property="og:title" content="Klarbuild — Web, SEO &amp; Automation">
+  <meta property="og:description" content="Schnelle Websites, programmatisches SEO, Rechner, Telegram-Bots und Python-Automation aus Deutschland.">
+  <meta property="og:locale" content="de_DE">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Klarbuild",
+    "url": "https://klarbuild.eu/",
+    "email": "hallo@klarbuild.eu",
+    "description": "Schnelle statische Websites, programmatisches SEO, interaktive Rechner, Telegram-Bots und Python-Automation.",
+    "areaServed": ["DE", "EU"],
+    "availableLanguage": ["de", "en", "ru"]
+  }
+  </script>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <style>
+    :root {
+      --bg: #f5f1e8;
+      --surface: #fffdf8;
+      --surface-alt: #ece6d9;
+      --ink: #1b1815;
+      --ink-soft: #4e473f;
+      --ink-muted: #756c62;
+      --line: #d9d1c2;
+      --line-strong: #bfb4a1;
+      --accent: #7a2436;
+      --accent-hover: #5c1927;
+      --accent-soft: #f2e4e7;
+      --sage: #2b5842;
+      --sage-soft: #e4efe9;
+      --brass: #8c6d3f;
+      --dark: #1d1916;
+      --dark-line: #3c342e;
+      --max: 1140px;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+      --sans: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 88% 4%, rgba(122, 36, 54, 0.045), transparent 36%),
+        radial-gradient(circle at 10% 35%, rgba(140, 109, 63, 0.05), transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    code, .mono { font-family: var(--mono); }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(245, 241, 232, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+    .nav a {
+      position: relative;
+      padding: 4px 0;
+    }
+    .nav a:hover { color: var(--accent); }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 2px;
+      background: var(--surface);
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      transition: background 0.15s, color 0.15s;
+    }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.005em;
+      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fffdf8;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .btn-secondary:hover { background: var(--ink); color: var(--bg); }
+    .btn-ghost {
+      background: var(--surface);
+      border-color: var(--line-strong);
+      color: var(--ink-soft);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-sm { padding: 8px 14px; font-size: 13px; }
+
+    /* Hero — asymmetric editorial layout */
+    .hero {
+      padding: 64px 0 46px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(270px, 0.78fr);
+      gap: 44px;
+      align-items: start;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+    .hero h1 {
+      margin: 0 0 20px;
+      font-family: var(--serif);
+      font-size: clamp(36px, 5vw, 56px);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400;
+    }
+    .hero-sub {
+      margin: 0 0 28px;
+      max-width: 600px;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Dossier card */
+    .dossier {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-top: 3px solid var(--accent);
+      padding: 22px 24px;
+      box-shadow: 0 10px 28px rgba(27, 24, 21, 0.05);
+    }
+    .dossier-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--sage);
+      font-weight: 600;
+    }
+    .live-pill i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--sage);
+      display: block;
+    }
+    .dossier-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .dossier-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      padding-bottom: 9px;
+      border-bottom: 1px dashed var(--line);
+      font-size: 13.5px;
+    }
+    .dossier-row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .dossier-key {
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      flex-shrink: 0;
+    }
+    .dossier-val {
+      color: var(--ink);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Editorial ledger metrics */
+    .ledger-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 48px;
+      padding-top: 26px;
+      border-top: 1px solid var(--ink);
+      gap: 24px;
+    }
+    .ledger-num {
+      font-family: var(--serif);
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .ledger-num span {
+      color: var(--accent);
+      font-size: 24px;
+      font-weight: 400;
+      margin-left: 2px;
+    }
+    .ledger-label {
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.4;
+      max-width: 220px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+    .section-kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--brass);
+      margin-bottom: 8px;
+    }
+    .section h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.4vw, 38px);
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      font-weight: 700;
+    }
+    .section-desc {
+      margin: 10px 0 0;
+      color: var(--ink-soft);
+      max-width: 610px;
+      font-size: 15.5px;
+    }
+
+    /* Filter tabs */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 4px;
+    }
+    .filter-btn {
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 6px 12px 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .filter-btn:hover { color: var(--ink); }
+    .filter-btn[aria-pressed="true"] {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Editorial Case Rows (distinct from card grid!) */
+    .cases-list {
+      border-top: 1px solid var(--ink);
+    }
+    .case-item {
+      display: grid;
+      grid-template-columns: 76px minmax(250px, 0.92fr) minmax(0, 1.35fr);
+      gap: 28px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line-strong);
+      align-items: start;
+    }
+    .case-item[hidden] { display: none; }
+    .case-index {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-style: italic;
+      line-height: 1;
+      color: var(--accent);
+      padding-top: 4px;
+    }
+    .case-index small {
+      display: block;
+      font-family: var(--mono);
+      font-style: normal;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    /* Visual mockups styled like archival prints */
+    .preview {
+      border: 1px solid var(--line-strong);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 196px;
+      box-shadow: 4px 4px 0 rgba(27, 24, 21, 0.06);
+    }
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.02em;
+      opacity: 0.92;
+      margin-bottom: 12px;
+    }
+    .dots { display: inline-flex; gap: 4px; }
+    .dots i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.4; display: block; }
+    .mock-window {
+      border-radius: 4px;
+      padding: 13px;
+      background: rgba(255, 253, 248, 0.94);
+      border: 1px solid rgba(27, 24, 21, 0.08);
+      color: var(--ink);
+    }
+    .mock-line { height: 6px; border-radius: 3px; background: #dfd9cd; margin-bottom: 6px; }
+    .mock-line.mid { width: 74%; }
+    .mock-line.short { width: 46%; }
+    .mock-kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .mock-kpi {
+      background: #f5f1e8;
+      border: 1px solid #dfd9cd;
+      border-radius: 3px;
+      padding: 6px;
+    }
+    .mock-kpi strong { display: block; font-family: var(--mono); font-size: 12px; color: var(--ink); }
+    .mock-kpi span { font-size: 9.5px; color: var(--ink-muted); }
+    .mock-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+    .mock-pill {
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: #ece6d9;
+      color: #3f3932;
+    }
+
+    .pv-popunktam { background: #e9ecf8; color: #1d3c9c; }
+    .pv-germanycheck { background: linear-gradient(150deg, #0b3c66 0%, #0f4c81 62%, #0b5d4b 100%); color: #eef6ff; }
+    .pv-tarifstart { background: linear-gradient(150deg, #064e3b 0%, #0f766e 72%, #115e59 100%); color: #ecfdf5; }
+    .pv-infra { background: var(--dark); color: #d6cfc6; }
+    .pv-infra .mock-window {
+      background: #28221e;
+      border-color: #463c34;
+      color: #ebe4d9;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      line-height: 1.65;
+    }
+    .pv-crm { background: #ebe5d8; color: #3d362f; }
+
+    .case-body { min-width: 0; }
+    .case-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      background: var(--surface);
+      color: var(--ink-soft);
+    }
+    .badge-live {
+      background: var(--sage-soft);
+      border-color: rgba(43, 88, 66, 0.25);
+      color: var(--sage);
+    }
+    .badge-accent {
+      background: var(--accent-soft);
+      border-color: rgba(122, 36, 54, 0.25);
+      color: var(--accent);
+    }
+    .case-title {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 24px;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      font-weight: 700;
+    }
+    .case-desc {
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+    .case-list {
+      margin: 0 0 14px;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .case-list li { margin-bottom: 4px; }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink-soft);
+      border-radius: 3px;
+    }
+    .case-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line-strong);
+      font-size: 13px;
+    }
+    .link-arrow {
+      font-weight: 600;
+      color: var(--accent);
+      border-bottom: 1px solid rgba(122, 36, 54, 0.35);
+      padding-bottom: 1px;
+    }
+    .link-arrow:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    /* Principles band */
+    .principles-band {
+      background: var(--dark);
+      color: var(--bg);
+      padding: 58px 0;
+      border-bottom: 1px solid var(--dark-line);
+    }
+    .principles-band .section-kicker { color: #d5b482; }
+    .principles-band h2 {
+      margin: 0 0 30px;
+      font-family: var(--serif);
+      font-size: clamp(26px, 3vw, 34px);
+      color: #fffdf8;
+      font-weight: 700;
+    }
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      border-top: 1px solid var(--dark-line);
+      padding-top: 26px;
+    }
+    .principle h3 {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 20px;
+      color: #fffdf8;
+    }
+    .principle p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #cfc6ba;
+      line-height: 1.58;
+    }
+
+    /* Services — editorial rule table */
+    .service-rows {
+      border-top: 1px solid var(--ink);
+    }
+    .service-row {
+      display: grid;
+      grid-template-columns: 44px minmax(220px, 0.9fr) minmax(0, 1.5fr) 120px;
+      gap: 22px;
+      align-items: baseline;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .service-idx {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .service-row h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 20px;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .service-row p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+    .service-time {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Process */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      border-top: 1px solid var(--ink);
+      padding-top: 26px;
+    }
+    .step-roman {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 26px;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .step-item h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .step-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    /* Stack */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .stack-col {
+      padding-top: 16px;
+      border-top: 1px solid var(--line-strong);
+    }
+    .stack-col h3 {
+      margin: 0 0 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brass);
+    }
+
+    /* Contact */
+    .contact-card {
+      background: var(--dark);
+      color: var(--bg);
+      padding: 40px;
+      border-top: 3px solid var(--accent);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+      overflow: hidden;
+    }
+    .contact-card h2 {
+      margin: 0 0 12px;
+      font-family: var(--serif);
+      color: #fffdf8;
+      font-size: clamp(26px, 3.2vw, 36px);
+      line-height: 1.12;
+    }
+    .contact-card p {
+      margin: 0;
+      color: #d2c9bc;
+      font-size: 15px;
+      max-width: 490px;
+    }
+    .contact-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border: 1px solid var(--dark-line);
+      background: rgba(255, 253, 248, 0.04);
+      font-family: var(--mono);
+      font-size: 12.5px;
+      min-width: 0;
+    }
+    .contact-row-info {
+      min-width: 0;
+      flex: 1 1 160px;
+      overflow-wrap: anywhere;
+    }
+    .contact-row-label {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #b8aa98;
+      margin-bottom: 2px;
+    }
+    .copy-btn {
+      border: 1px solid rgba(245, 241, 232, 0.3);
+      background: transparent;
+      color: #fffdf8;
+      border-radius: 3px;
+      padding: 5px 11px;
+      font-family: var(--mono);
+      font-size: 11px;
+      flex-shrink: 0;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .copy-btn:hover { background: var(--accent); border-color: var(--accent); }
+    .contact-note {
+      margin-top: 14px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    footer {
+      padding: 26px 0 42px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .case-item { grid-template-columns: 56px 1fr; gap: 18px; }
+      .case-item .preview { grid-column: 1 / -1; min-height: 175px; }
+      .service-row { grid-template-columns: 36px 1fr auto; gap: 10px 14px; }
+      .service-row p { grid-column: 2 / -1; }
+      .principles-grid, .stack-grid, .contact-card { grid-template-columns: 1fr; }
+      .ledger-strip, .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav { display: none; }
+    }
+    @media (max-width: 560px) {
+      .container { padding: 0 16px; }
+      .hero { padding: 42px 0 34px; }
+      .ledger-strip, .steps-grid { grid-template-columns: 1fr; gap: 18px; }
+      .case-item { grid-template-columns: 1fr; gap: 14px; padding: 24px 0; }
+      .case-index { display: flex; align-items: baseline; gap: 10px; font-size: 24px; }
+      .case-index small { margin-top: 0; }
+      .service-row { grid-template-columns: 1fr auto; }
+      .service-idx { display: none; }
+      .service-row p { grid-column: 1 / -1; }
+      .contact-card { padding: 22px 18px; }
+      .topbar-actions .btn-primary { display: none; }
+      .brand-sub { display: none; }
+    }
+
+    @media print {
+      .topbar, .filters, .hero-cta, .copy-btn, .contact-note { display: none !important; }
+      body { background: #fff; font-size: 11.5px; }
+      .section, .hero, .principles-band { padding: 20px 0; }
+      .principles-band, .contact-card { background: #f5f1e8; color: #1b1815; border: 1px solid #ccc; }
+      .principles-band h2, .principle h3, .principle p, .contact-card h2, .contact-card p, .contact-row { color: #1b1815; }
+      .case-item, .service-row, .step-item, .dossier { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="30" height="30" viewBox="10 10 44 44">
+            <rect x="13.5" y="13.5" width="10.5" height="37" rx="2" fill="#1b1815"/>
+            <rect x="27" y="26.75" width="10.5" height="10.5" rx="2" fill="#1b1815"/>
+            <rect x="40" y="40" width="10.5" height="10.5" rx="2" fill="#1b1815"/>
+            <polygon points="39,13 51,13 51,25 47.4,25 47.4,19.15 41.2,25.35 38.65,22.8 44.85,16.6 39,16.6" fill="#7a2436"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" id="brand-name">Klarbuild</span>
+          <span class="brand-sub" data-i18n="brand_sub">Web · SEO · Automation</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Navigation">
+        <a href="#projects" data-i18n="nav_projects">Projekte</a>
+        <a href="#services" data-i18n="nav_services">Leistungen</a>
+        <a href="#process" data-i18n="nav_process">Ablauf</a>
+        <a href="#stack" data-i18n="nav_stack">Stack</a>
+      </nav>
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="de" aria-pressed="true">DE</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+        </div>
+        <a class="btn btn-primary btn-sm" href="#contact" data-i18n="nav_cta">Anfrage</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow" data-i18n="hero_eyebrow">Deutschland · Unabhängiges Web-Studio</div>
+            <h1 id="hero-title">Schnelle Websites, <em>sauberes SEO</em> &amp; Automation ohne Ballast.</h1>
+            <p class="hero-sub" data-i18n="hero_sub">Ich konzipiere und baue schlanke Landingpages, mehrsprachige SEO-Portale, interaktive Rechner, Telegram-Bots und Python-Werkzeuge. Mit lokalen Schriften für deutsche DSGVO-Anforderungen und Betrieb auf Cloudflare oder VPS.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#projects" data-i18n="hero_cta_1">Ausgewählte Arbeiten</a>
+              <a class="btn btn-secondary" href="#contact" data-i18n="hero_cta_2">Projekt anfragen</a>
+              <button type="button" class="btn btn-ghost" onclick="window.print()" data-i18n="hero_cta_pdf">PDF-Portfolio</button>
+            </div>
+          </div>
+
+          <aside class="dossier" aria-label="Kurzprofil">
+            <div class="dossier-head">
+              <span data-i18n="dos_head">Studio-Dossier</span>
+              <span class="live-pill"><i aria-hidden="true"></i><span data-i18n="dos_status">Verfügbar</span></span>
+            </div>
+            <div class="dossier-rows">
+              <div class="dossier-row">
+                <span class="dossier-key" data-i18n="dos_k1">Standort</span>
+                <span class="dossier-val" data-i18n="dos_v1">Deutschland / Remote EU</span>
+              </div>
+              <div class="dossier-row">
+                <span class="dossier-key" data-i18n="dos_k2">Sprachen</span>
+                <span class="dossier-val">DE · EN · RU</span>
+              </div>
+              <div class="dossier-row">
+                <span class="dossier-key" data-i18n="dos_k3">Schwerpunkt</span>
+                <span class="dossier-val" data-i18n="dos_v3">Web, SEO, Bots &amp; CRM</span>
+              </div>
+              <div class="dossier-row">
+                <span class="dossier-key" data-i18n="dos_k4">Laufzeit</span>
+                <span class="dossier-val" data-i18n="dos_v4">2–5 Werktage</span>
+              </div>
+              <div class="dossier-row">
+                <span class="dossier-key" data-i18n="dos_k5">Abrechnung</span>
+                <span class="dossier-val" data-i18n="dos_v5">Festpreis · SEPA / PayPal</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="ledger-strip">
+          <div>
+            <div class="ledger-num">03</div>
+            <div class="ledger-label" data-i18n="m1">Aktive eigene Domains in Deutschland und der EU</div>
+          </div>
+          <div>
+            <div class="ledger-num">91<span>+</span></div>
+            <div class="ledger-label" data-i18n="m2">Inhalts- &amp; SEO-Seiten (115 HTML inkl. Weiterleitungen)</div>
+          </div>
+          <div>
+            <div class="ledger-num">04</div>
+            <div class="ledger-label" data-i18n="m3">Umgesetzte UI- &amp; SEO-Sprachen: DE, EN, RU, UK</div>
+          </div>
+          <div>
+            <div class="ledger-num">0<span>€</span></div>
+            <div class="ledger-label" data-i18n="m4">Laufende Gebühren für Baukasten oder schweres CMS</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="proj_kicker">Ausgewählte Referenzen</div>
+            <h2 data-i18n="proj_title">Eigene Portale, Bots &amp; Werkzeuge</h2>
+            <p class="section-desc" data-i18n="proj_desc">Keine Übungsprojekte: alle drei Websites, Automatisierungsskripte und die lokale Partner-CRM sind für den realen Betrieb aufgebaut.</p>
+          </div>
+          <div class="filters" role="group" aria-label="Filter">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-i18n="f_all">Alle (5)</button>
+            <button type="button" class="filter-btn" data-filter="web" aria-pressed="false" data-i18n="f_web">Websites &amp; SEO</button>
+            <button type="button" class="filter-btn" data-filter="auto" aria-pressed="false" data-i18n="f_auto">Bots &amp; Automation</button>
+            <button type="button" class="filter-btn" data-filter="tools" aria-pressed="false" data-i18n="f_tools">CRM &amp; Tools</button>
+          </div>
+        </div>
+
+        <div class="cases-list">
+          <!-- 01: tarifstart.de -->
+          <article class="case-item" data-cat="web">
+            <div class="case-index">01<small>DE · Live</small></div>
+            <div class="preview pv-tarifstart">
+              <div class="preview-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span>tarifstart.de</span>
+              </div>
+              <div class="mock-window">
+                <div class="mock-line mid" style="background:#0f766e;height:8px;"></div>
+                <div class="mock-line short"></div>
+                <div class="mock-kpi-row">
+                  <div class="mock-kpi"><strong>21</strong><span>Seiten DE</span></div>
+                  <div class="mock-kpi"><strong>6</strong><span>Ratgeber</span></div>
+                  <div class="mock-kpi"><strong>8</strong><span>Städte</span></div>
+                </div>
+                <div class="mock-pills">
+                  <span class="mock-pill" style="background:#ffedd5;color:#9a3412;">Stromrechner</span>
+                  <span class="mock-pill">Umami</span>
+                  <span class="mock-pill">DSGVO</span>
+                </div>
+              </div>
+            </div>
+            <div class="case-body">
+              <div class="case-meta">
+                <span class="badge badge-live">LIVE · tarifstart.de</span>
+                <span class="badge">Deutsch (DE)</span>
+              </div>
+              <h3 class="case-title" data-i18n="p3_title">TarifStart — deutsches Vergleichsportal für Haushaltskosten</h3>
+              <p class="case-desc" data-i18n="p3_desc">Schlankes Informations- und Vergleichsportal für Strom, Gas, Internet und Mobilfunk mit eigenständigem Design auf einem wiederverwendbaren Python-Generator.</p>
+              <ul class="case-list" data-i18n-list="p3_list">
+                <li>33 HTML-Dateien (21 Inhalts-/Rechtsseiten + 11 <code>/go/</code>-Weiterleitungen): <em>Stromkostenrechner</em>, <em>Internet-Tarif-Finder</em>, <em>Umzugs-Checkliste</em></li>
+                <li>Zentrale Angebotsdatei (<code>data/offers.json</code>) steuert Links auf mehreren Domains und Bots gleichzeitig</li>
+                <li>Lokalisierte Rechtstexte (<em>Impressum</em>, <em>Datenschutz</em>, <em>Affiliate-Hinweis</em>) und cookie-freie Umami-Analyse</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Multi-brand SSG</span>
+                <span class="tag">Calculators</span>
+                <span class="tag">Programmatic SEO</span>
+                <span class="tag">Caddy SSL</span>
+              </div>
+              <div class="case-foot">
+                <span class="mono" style="color:var(--ink-muted);">site-network / de-savings</span>
+                <a class="link-arrow" href="https://tarifstart.de" target="_blank" rel="noopener noreferrer" data-i18n="visit_site">Website öffnen →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02: germanycheck.de -->
+          <article class="case-item" data-cat="web auto">
+            <div class="case-index">02<small>RU/EN/UK</small></div>
+            <div class="preview pv-germanycheck">
+              <div class="preview-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span>germanycheck.de</span>
+              </div>
+              <div class="mock-window">
+                <div class="mock-line mid" style="background:#0f4c81;height:8px;"></div>
+                <div class="mock-line short"></div>
+                <div class="mock-kpi-row">
+                  <div class="mock-kpi"><strong>63</strong><span>Seiten</span></div>
+                  <div class="mock-kpi"><strong>3</strong><span>Sprachen</span></div>
+                  <div class="mock-kpi"><strong>8</strong><span>Städte</span></div>
+                </div>
+                <div class="mock-pills">
+                  <span class="mock-pill" style="background:#e0f2fe;color:#0f4c81;">hreflang</span>
+                  <span class="mock-pill">Bot SQLite</span>
+                  <span class="mock-pill">Pinterest PNG</span>
+                </div>
+              </div>
+            </div>
+            <div class="case-body">
+              <div class="case-meta">
+                <span class="badge badge-live">LIVE · germanycheck.de</span>
+                <span class="badge">RU / EN / UK</span>
+              </div>
+              <h3 class="case-title" data-i18n="p2_title">GermanyCheck — dreisprachiges Portal &amp; Rechner für Neuankömmlinge</h3>
+              <p class="case-desc" data-i18n="p2_desc">Interaktive Rechner für Strom und Internet, Umzugs-Checkliste, 18 Fachratgeber und 24 programmatische Stadtseiten für 8 deutsche Großstädte.</p>
+              <ul class="case-list" data-i18n-list="p2_list">
+                <li>75 generierte HTML-Dateien (63 Inhalts-/Rechtsseiten + 11 <code>/go/</code>-Weiterleitungen)</li>
+                <li><code>hreflang</code> + <code>x-default</code>, <code>canonical</code>, <code>JSON-LD</code> (<code>Article</code> + <code>FAQPage</code>), cookie-freies Umami-Tracking</li>
+                <li>Telegram-Bot in Python + SQLite (RU/EN/UK), Kanal-Autoposter <code>@germanycheck_de</code>, automatische Pinterest-Grafiken (1000×1500)</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">hreflang</span>
+                <span class="tag">JSON-LD</span>
+                <span class="tag">Telegram Bot</span>
+                <span class="tag">SQLite</span>
+                <span class="tag">Umami</span>
+              </div>
+              <div class="case-foot">
+                <span class="mono" style="color:var(--ink-muted);">site-network / de-migrants</span>
+                <a class="link-arrow" href="https://germanycheck.de" target="_blank" rel="noopener noreferrer" data-i18n="visit_site">Website öffnen →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03: popunktam.eu -->
+          <article class="case-item" data-cat="web auto">
+            <div class="case-index">03<small>EU · Live</small></div>
+            <div class="preview pv-popunktam">
+              <div class="preview-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span>popunktam.eu</span>
+              </div>
+              <div class="mock-window">
+                <div class="mock-line mid" style="background:#1e4ae9;height:8px;"></div>
+                <div class="mock-line short"></div>
+                <div class="mock-kpi-row">
+                  <div class="mock-kpi"><strong>18</strong><span>SaaS / EU</span></div>
+                  <div class="mock-kpi"><strong>8</strong><span>Checklists</span></div>
+                  <div class="mock-kpi"><strong>5</strong><span>Länder</span></div>
+                </div>
+                <div class="mock-pills">
+                  <span class="mock-pill" style="background:#dbe4ff;color:#1e4ae9;">DE</span>
+                  <span class="mock-pill">PL</span>
+                  <span class="mock-pill">ES</span>
+                  <span class="mock-pill">CZ</span>
+                  <span class="mock-pill">CY</span>
+                </div>
+              </div>
+            </div>
+            <div class="case-body">
+              <div class="case-meta">
+                <span class="badge badge-live">LIVE · popunktam.eu</span>
+                <span class="badge badge-accent">Cloudflare Workers</span>
+              </div>
+              <h3 class="case-title" data-i18n="p1_title">Po Punktam — Tool-Finder &amp; EU-Ratgeber für Kleinunternehmen</h3>
+              <p class="case-desc" data-i18n="p1_desc">Praxisorientiertes Web-Portal für Dienstleister in Europa: Software-Matcher, Checklisten, Kundenskripte, 5 Länderseiten und automatisierter Telegram-Kanal.</p>
+              <ul class="case-list" data-i18n-list="p1_list">
+                <li>3-Fragen-Matcher, filterbare Tabelle (18 Tools), 8 Checklisten mit <code>localStorage</code> und sauberer PDF-Druckansicht</li>
+                <li>5 statische Länder-SEO-Seiten (Python-Skript), <code>JSON-LD</code>, <code>sitemap.xml</code>, 18 <code>/go/&lt;id&gt;</code>-Weiterleitungen</li>
+                <li>Lokal gehostete Schriften (DSGVO), Vorlage für <code>Impressum (§ 5 DDG)</code>, GitHub-Actions-Autoposter &amp; 1200×675 PNG-Karten</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">HTML/CSS/JS</span>
+                <span class="tag">Cloudflare Workers</span>
+                <span class="tag">GitHub Actions</span>
+                <span class="tag">Headless Chrome</span>
+              </div>
+              <div class="case-foot">
+                <span class="mono" style="color:var(--ink-muted);">eu-biz-hub</span>
+                <a class="link-arrow" href="https://popunktam.eu" target="_blank" rel="noopener noreferrer" data-i18n="visit_site">Website öffnen →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04: Platform & DevOps -->
+          <article class="case-item" data-cat="auto">
+            <div class="case-index">04<small>Infra</small></div>
+            <div class="preview pv-infra">
+              <div class="preview-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span>vps / docker-compose</span>
+              </div>
+              <div class="mock-window">
+                <div style="color:#6ee7b7;">$ python3 scripts/network.py build</div>
+                <div>→ dist/de-migrants (75 html)</div>
+                <div>→ dist/de-savings  (33 html)</div>
+                <div style="color:#93c5fd;">✓ caddy auto-SSL · 302 /go/*</div>
+                <div style="color:#fcd34d;">✓ admin-bot · uptime · rss radar</div>
+              </div>
+            </div>
+            <div class="case-body">
+              <div class="case-meta">
+                <span class="badge badge-accent">DevOps &amp; Automation</span>
+                <span class="badge">Zero-dep Python</span>
+              </div>
+              <h3 class="case-title" data-i18n="p4_title">Multi-Site-Generator, Monitoring &amp; AI-Content-Pipeline</h3>
+              <p class="case-desc" data-i18n="p4_desc">Eigener statischer Seitengenerator in reinem Python und ressourcenschonender 4-GB-VPS-Stack mit automatischem SSL, Analyse und privatem Admin-Bot.</p>
+              <ul class="case-list" data-i18n-list="p4_list">
+                <li><code>scripts/network.py</code> (~1.178 Zeilen) baut neue Sites, Stadtseiten, Redirects und <code>Caddyfile</code> per Befehl</li>
+                <li>Docker Compose + Caddy + Umami (Postgres) + <code>n8n</code>-Workflow und <code>scripts/ai_writer.py</code></li>
+                <li>Privater Admin-Bot (<code>admin_bot.py</code>): HTTP/SSL-Prüfung, SQLite-Statistiken, Posting-Queue, Uptime-Alerts &amp; RSS-Radar</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Python 3.9+</span>
+                <span class="tag">Docker Compose</span>
+                <span class="tag">Caddy</span>
+                <span class="tag">n8n</span>
+                <span class="tag">Monitoring</span>
+              </div>
+              <div class="case-foot">
+                <span class="mono" style="color:var(--ink-muted);">site-network / infra &amp; bot</span>
+                <span class="mono" style="color:var(--sage);" data-i18n="stack_label">Interne Plattform</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05: Mini-CRM -->
+          <article class="case-item" data-cat="tools">
+            <div class="case-index">05<small>Local</small></div>
+            <div class="preview pv-crm">
+              <div class="preview-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span>127.0.0.1 · mini-crm</span>
+              </div>
+              <div class="mock-window">
+                <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;margin-bottom:8px;color:#5a5248;">
+                  <span>FOKUS</span><span>NETZWERKE</span><span>ALLE 23</span>
+                </div>
+                <div style="border-top:1px solid #dfd9cd;padding-top:7px;font-size:11px;display:flex;justify-content:space-between;">
+                  <span>Awin / CHECK24 / PartnerStack</span><span style="color:#2b5842;font-family:var(--mono);">CSV</span>
+                </div>
+                <div style="border-top:1px solid #dfd9cd;margin-top:6px;padding-top:6px;font-size:11px;display:flex;justify-content:space-between;">
+                  <span>Vorlagen DE · EN · RU</span><span style="color:#7a2436;font-family:var(--mono);">COPY</span>
+                </div>
+                <div style="border-top:1px solid #dfd9cd;margin-top:6px;padding-top:6px;font-size:11px;display:flex;justify-content:space-between;">
+                  <span>Gmail-Filter-Generator</span><span style="color:#5a5248;font-family:var(--mono);">1-KLICK</span>
+                </div>
+              </div>
+            </div>
+            <div class="case-body">
+              <div class="case-meta">
+                <span class="badge">Python + SPA</span>
+                <span class="badge">Offline-first</span>
+              </div>
+              <h3 class="case-title" data-i18n="p5_title">Partner-Mini-CRM für Programme &amp; Bewerbungen</h3>
+              <p class="case-desc" data-i18n="p5_desc">Lokale Web-App ohne Cloud-Zwang oder Abo: Verwaltung von 23 Partnerprogrammen, Status, Erinnerungen, Vorlagen und direkter Export.</p>
+              <ul class="case-list" data-i18n-list="p5_list">
+                <li>Python-Standardbibliothek (<code>server.py</code>), eine zentrale <code>partners.json</code>, Ein-Klick-Start unter macOS</li>
+                <li>Kopierbare Bewerbungsvorlagen in DE / EN / RU sowie Fokus-, Netzwerk- und Gesamtansicht</li>
+                <li>Excel-kompatibler CSV-Export und Generator für einen fertigen Gmail-Suchfilter</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Python stdlib</span>
+                <span class="tag">JSON DB</span>
+                <span class="tag">Vanilla JS</span>
+                <span class="tag">CSV Export</span>
+              </div>
+              <div class="case-foot">
+                <span class="mono" style="color:var(--ink-muted);">mini-crm / crm.html</span>
+                <span class="mono" style="color:var(--ink-soft);" data-i18n="local_tool_label">Lokales Desktop-Tool</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="principles-band">
+      <div class="container">
+        <div class="section-kicker" data-i18n="princ_kicker">Arbeitsprinzipien</div>
+        <h2 data-i18n="princ_title">Warum kein Baukasten?</h2>
+        <div class="principles-grid">
+          <div class="principle">
+            <h3 data-i18n="princ1_t">DSGVO von Grund auf</h3>
+            <p data-i18n="princ1_p">Lokale Webfonts statt Google Fonts, keine unnötigen Cookies, saubere Struktur für Impressum (§ 5 DDG) und Datenschutz sowie optionale Umami-Analyse.</p>
+          </div>
+          <div class="principle">
+            <h3 data-i18n="princ2_t">Eigentum statt Abo</h3>
+            <p data-i18n="princ2_p">Sauberer HTML/CSS/JS- und Python-Code gehört vollständig Ihnen. Hosting auf Cloudflare Static Assets kostet im Regelfall 0 € im Monat.</p>
+          </div>
+          <div class="principle">
+            <h3 data-i18n="princ3_t">Tempo &amp; Klartext</h3>
+            <p data-i18n="princ3_p">Keine monatelangen Agenturprozesse: klares schriftliches Briefing, feste Zeitschiene, frühe Live-Vorschau und direkte Kommunikation auf DE, EN oder RU.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="srv_kicker">Leistungen</div>
+            <h2 data-i18n="srv_title">Klare Pakete zum Festpreis</h2>
+            <p class="section-desc" data-i18n="srv_desc">Abgestimmter Umfang, transparente Dauer und vollständige Übergabe im Git-Repository.</p>
+          </div>
+        </div>
+        <div class="service-rows">
+          <div class="service-row">
+            <span class="service-idx">01</span>
+            <h3 data-i18n="s1_t">Landingpage &amp; Firmenwebsite</h3>
+            <p data-i18n="s1_p">Mobile HTML/CSS/JS-Website für Dienstleister, Praxen, Studios und kleine Unternehmen in Deutschland/EU — lokal gehostete Schriften, DSGVO-Struktur und Cloudflare-Launch.</p>
+            <span class="service-time" data-i18n="s1_d">2–4 Tage</span>
+          </div>
+          <div class="service-row">
+            <span class="service-idx">02</span>
+            <h3 data-i18n="s2_t">Rechner, Finder &amp; Checklisten</h3>
+            <p data-i18n="s2_p">Interaktive Kosten- und Tarif-Rechner, Filtertabellen, Quiz-Matcher sowie Checklisten mit Speicherung im Browser und sauberem PDF-Druck.</p>
+            <span class="service-time" data-i18n="s2_d">1–3 Tage</span>
+          </div>
+          <div class="service-row">
+            <span class="service-idx">03</span>
+            <h3 data-i18n="s3_t">SEO-Portale &amp; Mehrsprachigkeit</h3>
+            <p data-i18n="s3_p">Programmatische Stadt- und Leistungsseiten (DE / EN / RU / UK), hreflang, JSON-LD, Sitemap, 302-Weiterleitungen und datenschutzfreundliches Umami-Tracking.</p>
+            <span class="service-time" data-i18n="s3_d">3–7 Tage</span>
+          </div>
+          <div class="service-row">
+            <span class="service-idx">04</span>
+            <h3 data-i18n="s4_t">Telegram-Bots, Autoposting &amp; CRM</h3>
+            <p data-i18n="s4_p">Python/SQLite-Bots, GitHub-Actions- oder VPS-Autoposting, Uptime-Monitoring, automatische PNG-Karten und schlanke interne Verwaltungsoberflächen.</p>
+            <span class="service-time" data-i18n="s4_d">2–5 Tage</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="pr_kicker">Ablauf</div>
+            <h2 data-i18n="pr_title">In vier Schritten live</h2>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-item">
+            <div class="step-roman">I.</div>
+            <h3 data-i18n="st1_t">Kurzes Briefing</h3>
+            <p data-i18n="st1_p">Ziel, Seitenumfang, Sprachen und Termin klären wir schriftlich in einer kompakten Nachricht.</p>
+          </div>
+          <div class="step-item">
+            <div class="step-roman">II.</div>
+            <h3 data-i18n="st2_t">Festpreis &amp; Vorschau</h3>
+            <p data-i18n="st2_p">Klare Vereinbarung (üblicherweise 50/50 oder Meilensteine) sowie frühe Live-Vorschau im Browser.</p>
+          </div>
+          <div class="step-item">
+            <div class="step-roman">III.</div>
+            <h3 data-i18n="st3_t">Umsetzung &amp; QA</h3>
+            <p data-i18n="st3_p">Mobile Darstellung, lokale Schriften, SEO-Strukturdaten, Linkprüfung und schnelle Ladezeiten.</p>
+          </div>
+          <div class="step-item">
+            <div class="step-roman">IV.</div>
+            <h3 data-i18n="st4_t">Launch &amp; Übergabe</h3>
+            <p data-i18n="st4_p">Veröffentlichung auf Ihrer Domain (Cloudflare / VPS), Quellcode via Git und kurze Anleitung.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="stack">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="stk_kicker">Werkzeugkasten</div>
+            <h2 data-i18n="stk_title">Technologien &amp; Standards</h2>
+          </div>
+        </div>
+        <div class="stack-grid">
+          <div class="stack-col">
+            <h3 data-i18n="stk1">Frontend &amp; SEO</h3>
+            <div class="tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3 / Grid / Print</span>
+              <span class="tag">Vanilla JS</span>
+              <span class="tag">localStorage</span>
+              <span class="tag">JSON-LD</span>
+              <span class="tag">hreflang</span>
+              <span class="tag">sitemap.xml</span>
+              <span class="tag">Local WOFF2 (DSGVO)</span>
+            </div>
+          </div>
+          <div class="stack-col">
+            <h3 data-i18n="stk2">Backend &amp; Automation</h3>
+            <div class="tags">
+              <span class="tag">Python 3.9+ (stdlib)</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">Telegram Bot API</span>
+              <span class="tag">n8n</span>
+              <span class="tag">RSS / AI pipelines</span>
+              <span class="tag">Headless Chrome PNG</span>
+              <span class="tag">CSV / JSON</span>
+            </div>
+          </div>
+          <div class="stack-col">
+            <h3 data-i18n="stk3">Infra &amp; Deployment</h3>
+            <div class="tags">
+              <span class="tag">Cloudflare Workers</span>
+              <span class="tag">GitHub Actions</span>
+              <span class="tag">Docker Compose</span>
+              <span class="tag">Caddy (Auto-SSL)</span>
+              <span class="tag">VPS Linux</span>
+              <span class="tag">Umami Analytics</span>
+              <span class="tag">302 /go/ Redirects</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" style="border-bottom:0;">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <h2 data-i18n="c_title">Projekt, Anpassung oder Bot geplant?</h2>
+            <p data-i18n="c_desc">Schreiben Sie kurz, was entstehen soll und bis wann. Sie erhalten eine konkrete Einschätzung mit Zeitplan und Festpreis. Standort Deutschland/EU — Zahlung per SEPA, PayPal oder Plattform-Treuhand möglich.</p>
+          </div>
+          <div class="contact-rows">
+            <div class="contact-row">
+              <div class="contact-row-info">
+                <span class="contact-row-label">Telegram</span>
+                <span id="contact-tg">@ihr_telegram</span>
+              </div>
+              <button type="button" class="copy-btn" data-copy-target="contact-tg" data-i18n="copy">Kopieren</button>
+            </div>
+            <div class="contact-row">
+              <div class="contact-row-info">
+                <span class="contact-row-label">E-Mail</span>
+                <span id="contact-email">hallo@klarbuild.eu</span>
+              </div>
+              <button type="button" class="copy-btn" data-copy-target="contact-email" data-i18n="copy">Kopieren</button>
+            </div>
+            <div class="contact-row">
+              <div class="contact-row-info">
+                <span class="contact-row-label">GitHub</span>
+                <span id="contact-gh">github.com/shuvalovakatja-prog</span>
+              </div>
+              <button type="button" class="copy-btn" data-copy-target="contact-gh" data-i18n="copy">Kopieren</button>
+            </div>
+          </div>
+        </div>
+        <p class="contact-note" data-i18n="c_note">Hinweis vor dem Launch: Telegram-Handle in CONTACT_CONFIG eintragen, Email Routing für hallo@klarbuild.eu aktivieren und Platzhalter in legal.html (Impressum / Datenschutz) ausfüllen.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 <strong id="footer-brand">Klarbuild</strong> · <a href="https://klarbuild.eu/" style="border-bottom:1px solid var(--line-strong);">klarbuild.eu</a> · <span data-i18n="foot_left">Webentwicklung, SEO &amp; Automation</span></span>
+      <span class="mono" style="display:inline-flex;flex-wrap:wrap;gap:14px;">
+        <a href="legal.html#impressum" data-i18n="foot_imp" style="border-bottom:1px solid var(--line-strong);">Impressum</a>
+        <a href="legal.html#privacy" data-i18n="foot_priv" style="border-bottom:1px solid var(--line-strong);">Datenschutz</a>
+        <span data-i18n="foot_right">Lokale Schriften (DSGVO)</span>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    // Brand & contact settings — edit here before publishing:
+    const BRAND_CONFIG = {
+      name: "Klarbuild",
+      initial: "K"
+    };
+
+    const CONTACT_CONFIG = {
+      telegram: "@ihr_telegram",
+      email: "hallo@klarbuild.eu",
+      github: "github.com/shuvalovakatja-prog"
+    };
+
+    document.getElementById("brand-name").textContent = BRAND_CONFIG.name;
+    document.getElementById("footer-brand").textContent = BRAND_CONFIG.name;
+    document.getElementById("contact-tg").textContent = CONTACT_CONFIG.telegram;
+    document.getElementById("contact-email").textContent = CONTACT_CONFIG.email;
+    document.getElementById("contact-gh").textContent = CONTACT_CONFIG.github;
+
+    const I18N = {
+      de: {
+        page_title: `${BRAND_CONFIG.name} — Web, SEO & Automation aus Deutschland`,
+        page_desc: "Unabhängiges Studio für schnelle Websites, programmatisches SEO, interaktive Rechner, Telegram-Bots und Python-Automation aus Deutschland. DSGVO-freundlich, ohne Baukasten-Abos.",
+        brand_sub: "Web · SEO · Automation",
+        nav_projects: "Projekte",
+        nav_services: "Leistungen",
+        nav_process: "Ablauf",
+        nav_stack: "Stack",
+        nav_cta: "Anfrage",
+        hero_eyebrow: "Deutschland · Unabhängiges Web-Studio",
+        hero_title_html: "Schnelle Websites, <em>sauberes SEO</em> &amp; Automation ohne Ballast.",
+        hero_sub: "Ich konzipiere und baue schlanke Landingpages, mehrsprachige SEO-Portale, interaktive Rechner, Telegram-Bots und Python-Werkzeuge. Mit lokalen Schriften für deutsche DSGVO-Anforderungen und Betrieb auf Cloudflare oder VPS.",
+        hero_cta_1: "Ausgewählte Arbeiten",
+        hero_cta_2: "Projekt anfragen",
+        hero_cta_pdf: "PDF-Portfolio",
+        dos_head: "Studio-Dossier",
+        dos_status: "Verfügbar",
+        dos_k1: "Standort",
+        dos_v1: "Deutschland / Remote EU",
+        dos_k2: "Sprachen",
+        dos_k3: "Schwerpunkt",
+        dos_v3: "Web, SEO, Bots & CRM",
+        dos_k4: "Laufzeit",
+        dos_v4: "2–5 Werktage",
+        dos_k5: "Abrechnung",
+        dos_v5: "Festpreis · SEPA / PayPal",
+        m1: "Aktive eigene Domains in Deutschland und der EU",
+        m2: "Inhalts- & SEO-Seiten (115 HTML inkl. Weiterleitungen)",
+        m3: "Umgesetzte UI- & SEO-Sprachen: DE, EN, RU, UK",
+        m4: "Laufende Gebühren für Baukasten oder schweres CMS",
+        proj_kicker: "Ausgewählte Referenzen",
+        proj_title: "Eigene Portale, Bots & Werkzeuge",
+        proj_desc: "Keine Übungsprojekte: alle drei Websites, Automatisierungsskripte und die lokale Partner-CRM sind für den realen Betrieb aufgebaut.",
+        f_all: "Alle (5)",
+        f_web: "Websites & SEO",
+        f_auto: "Bots & Automation",
+        f_tools: "CRM & Tools",
+        visit_site: "Website öffnen →",
+        stack_label: "Interne Plattform",
+        local_tool_label: "Lokales Desktop-Tool",
+        p3_title: "TarifStart — deutsches Vergleichsportal für Haushaltskosten",
+        p3_desc: "Schlankes Informations- und Vergleichsportal für Strom, Gas, Internet und Mobilfunk mit eigenständigem Design auf einem wiederverwendbaren Python-Generator.",
+        p3_list: [
+          "33 HTML-Dateien (21 Inhalts-/Rechtsseiten + 11 <code>/go/</code>-Weiterleitungen): <em>Stromkostenrechner</em>, <em>Internet-Tarif-Finder</em>, <em>Umzugs-Checkliste</em>",
+          "Zentrale Angebotsdatei (<code>data/offers.json</code>) steuert Links auf mehreren Domains und Bots gleichzeitig",
+          "Lokalisierte Rechtstexte (<em>Impressum</em>, <em>Datenschutz</em>, <em>Affiliate-Hinweis</em>) und cookie-freie Umami-Analyse"
+        ],
+        p2_title: "GermanyCheck — dreisprachiges Portal & Rechner für Neuankömmlinge",
+        p2_desc: "Interaktive Rechner für Strom und Internet, Umzugs-Checkliste, 18 Fachratgeber und 24 programmatische Stadtseiten für 8 deutsche Großstädte.",
+        p2_list: [
+          "75 generierte HTML-Dateien (63 Inhalts-/Rechtsseiten + 11 <code>/go/</code>-Weiterleitungen)",
+          "<code>hreflang</code> + <code>x-default</code>, <code>canonical</code>, <code>JSON-LD</code> (<code>Article</code> + <code>FAQPage</code>), cookie-freies Umami-Tracking",
+          "Telegram-Bot in Python + SQLite (RU/EN/UK), Kanal-Autoposter <code>@germanycheck_de</code>, automatische Pinterest-Grafiken (1000×1500)"
+        ],
+        p1_title: "Po Punktam — Tool-Finder & EU-Ratgeber für Kleinunternehmen",
+        p1_desc: "Praxisorientiertes Web-Portal für Dienstleister in Europa: Software-Matcher, Checklisten, Kundenskripte, 5 Länderseiten und automatisierter Telegram-Kanal.",
+        p1_list: [
+          "3-Fragen-Matcher, filterbare Tabelle (18 Tools), 8 Checklisten mit <code>localStorage</code> und sauberer PDF-Druckansicht",
+          "5 statische Länder-SEO-Seiten (Python-Skript), <code>JSON-LD</code>, <code>sitemap.xml</code>, 18 <code>/go/&lt;id&gt;</code>-Weiterleitungen",
+          "Lokal gehostete Schriften (DSGVO), Vorlage für <code>Impressum (§ 5 DDG)</code>, GitHub-Actions-Autoposter &amp; 1200×675 PNG-Karten"
+        ],
+        p4_title: "Multi-Site-Generator, Monitoring & AI-Content-Pipeline",
+        p4_desc: "Eigener statischer Seitengenerator in reinem Python und ressourcenschonender 4-GB-VPS-Stack mit automatischem SSL, Analyse und privatem Admin-Bot.",
+        p4_list: [
+          "<code>scripts/network.py</code> (~1.178 Zeilen) baut neue Sites, Stadtseiten, Redirects und <code>Caddyfile</code> per Befehl",
+          "Docker Compose + Caddy + Umami (Postgres) + <code>n8n</code>-Workflow und <code>scripts/ai_writer.py</code>",
+          "Privater Admin-Bot (<code>admin_bot.py</code>): HTTP/SSL-Prüfung, SQLite-Statistiken, Posting-Queue, Uptime-Alerts &amp; RSS-Radar"
+        ],
+        p5_title: "Partner-Mini-CRM für Programme & Bewerbungen",
+        p5_desc: "Lokale Web-App ohne Cloud-Zwang oder Abo: Verwaltung von 23 Partnerprogrammen, Status, Erinnerungen, Vorlagen und direkter Export.",
+        p5_list: [
+          "Python-Standardbibliothek (<code>server.py</code>), eine zentrale <code>partners.json</code>, Ein-Klick-Start unter macOS",
+          "Kopierbare Bewerbungsvorlagen in DE / EN / RU sowie Fokus-, Netzwerk- und Gesamtansicht",
+          "Excel-kompatibler CSV-Export und Generator für einen fertigen Gmail-Suchfilter"
+        ],
+        princ_kicker: "Arbeitsprinzipien",
+        princ_title: "Warum kein Baukasten?",
+        princ1_t: "DSGVO von Grund auf",
+        princ1_p: "Lokale Webfonts statt Google Fonts, keine unnötigen Cookies, saubere Struktur für Impressum (§ 5 DDG) und Datenschutz sowie optionale Umami-Analyse.",
+        princ2_t: "Eigentum statt Abo",
+        princ2_p: "Sauberer HTML/CSS/JS- und Python-Code gehört vollständig Ihnen. Hosting auf Cloudflare Static Assets kostet im Regelfall 0 € im Monat.",
+        princ3_t: "Tempo & Klartext",
+        princ3_p: "Keine monatelangen Agenturprozesse: klares schriftliches Briefing, feste Zeitschiene, frühe Live-Vorschau und direkte Kommunikation auf DE, EN oder RU.",
+        srv_kicker: "Leistungen",
+        srv_title: "Klare Pakete zum Festpreis",
+        srv_desc: "Abgestimmter Umfang, transparente Dauer und vollständige Übergabe im Git-Repository.",
+        s1_t: "Landingpage & Firmenwebsite",
+        s1_p: "Mobile HTML/CSS/JS-Website für Dienstleister, Praxen, Studios und kleine Unternehmen in Deutschland/EU — lokal gehostete Schriften, DSGVO-Struktur und Cloudflare-Launch.",
+        s1_d: "2–4 Tage",
+        s2_t: "Rechner, Finder & Checklisten",
+        s2_p: "Interaktive Kosten- und Tarif-Rechner, Filtertabellen, Quiz-Matcher sowie Checklisten mit Speicherung im Browser und sauberem PDF-Druck.",
+        s2_d: "1–3 Tage",
+        s3_t: "SEO-Portale & Mehrsprachigkeit",
+        s3_p: "Programmatische Stadt- und Leistungsseiten (DE / EN / RU / UK), hreflang, JSON-LD, Sitemap, 302-Weiterleitungen und datenschutzfreundliches Umami-Tracking.",
+        s3_d: "3–7 Tage",
+        s4_t: "Telegram-Bots, Autoposting & CRM",
+        s4_p: "Python/SQLite-Bots, GitHub-Actions- oder VPS-Autoposting, Uptime-Monitoring, automatische PNG-Karten und schlanke interne Verwaltungsoberflächen.",
+        s4_d: "2–5 Tage",
+        pr_kicker: "Ablauf",
+        pr_title: "In vier Schritten live",
+        st1_t: "Kurzes Briefing",
+        st1_p: "Ziel, Seitenumfang, Sprachen und Termin klären wir schriftlich in einer kompakten Nachricht.",
+        st2_t: "Festpreis & Vorschau",
+        st2_p: "Klare Vereinbarung (üblicherweise 50/50 oder Meilensteine) sowie frühe Live-Vorschau im Browser.",
+        st3_t: "Umsetzung & QA",
+        st3_p: "Mobile Darstellung, lokale Schriften, SEO-Strukturdaten, Linkprüfung und schnelle Ladezeiten.",
+        st4_t: "Launch & Übergabe",
+        st4_p: "Veröffentlichung auf Ihrer Domain (Cloudflare / VPS), Quellcode via Git und kurze Anleitung.",
+        stk_kicker: "Werkzeugkasten",
+        stk_title: "Technologien & Standards",
+        stk1: "Frontend & SEO",
+        stk2: "Backend & Automation",
+        stk3: "Infra & Deployment",
+        c_title: "Projekt, Anpassung oder Bot geplant?",
+        c_desc: "Schreiben Sie kurz, was entstehen soll und bis wann. Sie erhalten eine konkrete Einschätzung mit Zeitplan und Festpreis. Standort Deutschland/EU — Zahlung per SEPA, PayPal oder Plattform-Treuhand möglich.",
+        copy: "Kopieren",
+        copied: "Kopiert",
+        c_note: "Hinweis vor dem Launch: Telegram-Handle in CONTACT_CONFIG eintragen, Email Routing für hallo@klarbuild.eu aktivieren und Platzhalter in legal.html (Impressum / Datenschutz) ausfüllen.",
+        foot_left: "Webentwicklung, SEO & Automation",
+        foot_imp: "Impressum",
+        foot_priv: "Datenschutz",
+        foot_right: "Lokale Schriften (DSGVO)"
+      },
+      en: {
+        page_title: `${BRAND_CONFIG.name} — Web, SEO & Automation from Germany`,
+        page_desc: "Independent studio for fast static websites, programmatic SEO, interactive calculators, Telegram bots, and Python automation based in Germany. GDPR-ready, zero CMS bloat.",
+        brand_sub: "Web · SEO · Automation",
+        nav_projects: "Projects",
+        nav_services: "Services",
+        nav_process: "Process",
+        nav_stack: "Stack",
+        nav_cta: "Inquire",
+        hero_eyebrow: "Germany · Independent Web Studio",
+        hero_title_html: "Fast websites, <em>clean SEO</em> &amp; automation without bloat.",
+        hero_sub: "I design and ship lightweight landing pages, multilingual SEO portals, interactive calculators, Telegram bots, and local Python tools. Self-hosted fonts for German GDPR rules, deployed on Cloudflare or VPS.",
+        hero_cta_1: "Selected work",
+        hero_cta_2: "Request a quote",
+        hero_cta_pdf: "PDF Portfolio",
+        dos_head: "Studio Dossier",
+        dos_status: "Available",
+        dos_k1: "Base",
+        dos_v1: "Germany / Remote EU",
+        dos_k2: "Languages",
+        dos_k3: "Focus",
+        dos_v3: "Web, SEO, Bots & CRM",
+        dos_k4: "Turnaround",
+        dos_v4: "2–5 business days",
+        dos_k5: "Billing",
+        dos_v5: "Fixed price · SEPA / PayPal",
+        m1: "Live owned domains across Germany and the EU",
+        m2: "Content & SEO pages (115 HTML incl. redirects)",
+        m3: "UI & SEO languages shipped: DE, EN, RU, UK",
+        m4: "Monthly builder or heavy CMS subscription cost",
+        proj_kicker: "Selected references",
+        proj_title: "Shipped portals, bots & tools",
+        proj_desc: "Not toy demos: all three websites, automation scripts, and the local partner CRM are built for real production use.",
+        f_all: "All (5)",
+        f_web: "Websites & SEO",
+        f_auto: "Bots & Automation",
+        f_tools: "CRM & Tools",
+        visit_site: "Visit site →",
+        stack_label: "Internal platform",
+        local_tool_label: "Local desktop tool",
+        p3_title: "TarifStart — German household cost comparison portal",
+        p3_desc: "Focused comparison portal for electricity, gas, internet, and mobile tariffs in Germany with its own distinct theme running on a shared Python SSG engine.",
+        p3_list: [
+          "33 HTML files (21 content/legal pages + 11 <code>/go/</code> redirects): <em>Stromkostenrechner</em>, <em>Internet-Tarif-Finder</em>, <em>Umzugs-Checkliste</em>",
+          "Single offer registry (<code>data/offers.json</code>) drives links across multiple sites and bots simultaneously",
+          "Localized German legal pages (<em>Impressum</em>, <em>Datenschutz</em>, <em>Affiliate-Hinweis</em>) and cookieless Umami analytics"
+        ],
+        p2_title: "GermanyCheck — trilingual relocation portal & calculators",
+        p2_desc: "Interactive electricity and internet calculators, move-in checklist, 18 practical guides, and 24 programmatic city pages across 8 German cities.",
+        p2_list: [
+          "75 generated HTML files (63 content/legal pages + 11 <code>/go/</code> redirects)",
+          "<code>hreflang</code> + <code>x-default</code>, <code>canonical</code>, <code>JSON-LD</code> (<code>Article</code> + <code>FAQPage</code>), cookieless Umami tracking",
+          "Python + SQLite Telegram bot (RU/EN/UK), channel autoposter <code>@germanycheck_de</code>, automated Pinterest PNG cards (1000×1500)"
+        ],
+        p1_title: "Po Punktam — tool matcher & EU small-business guide",
+        p1_desc: "Practical web guide for service businesses across Europe: interactive software matcher, checklists, client scripts, 5 country guides, and Telegram automation.",
+        p1_list: [
+          "3-question matcher, filterable 18-tool table, 8 checklists with <code>localStorage</code> and clean PDF print layout",
+          "5 static country SEO pages (Python script), <code>JSON-LD</code>, <code>sitemap.xml</code>, 18 <code>/go/&lt;id&gt;</code> redirects",
+          "Self-hosted fonts (GDPR), <code>Impressum (§ 5 DDG)</code> draft, GitHub Actions autoposter &amp; 1200×675 PNG cards"
+        ],
+        p4_title: "Multi-site SSG, VPS monitoring & AI content pipeline",
+        p4_desc: "Custom zero-dependency Python static site generator paired with a lean 4 GB VPS stack featuring auto-SSL, analytics, and a private ops bot.",
+        p4_list: [
+          "<code>scripts/network.py</code> (~1,178 lines) builds new sites, city pages, redirects, and <code>Caddyfile</code> in one command",
+          "Docker Compose + Caddy + Umami (Postgres) + <code>n8n</code> workflow and <code>scripts/ai_writer.py</code>",
+          "Private ops bot (<code>admin_bot.py</code>): HTTP/SSL checks, SQLite stats, posting queue, uptime alerts &amp; RSS radar"
+        ],
+        p5_title: "Partner Mini-CRM for programs & outreach",
+        p5_desc: "Offline-first local web app with zero subscriptions: manages 23 affiliate programs, statuses, reminders, pitch templates, and Excel export.",
+        p5_list: [
+          "Python standard library (<code>server.py</code>), single <code>partners.json</code> file, one-click macOS launch",
+          "Copy-ready application templates in DE / EN / RU with Focus, Networks, and All views",
+          "Excel-ready CSV export and one-click Gmail search filter builder"
+        ],
+        princ_kicker: "Principles",
+        princ_title: "Why skip page builders?",
+        princ1_t: "GDPR by default",
+        princ1_p: "Self-hosted webfonts instead of Google Fonts, zero unnecessary cookies, Impressum (§ 5 DDG) structure, and optional cookieless Umami analytics.",
+        princ2_t: "You own the code",
+        princ2_p: "Clean HTML/CSS/JS and Python source code belongs entirely to you. Static hosting on Cloudflare Workers typically costs €0/month.",
+        princ3_t: "Speed & clarity",
+        princ3_p: "No bloated agency timelines: concise written brief, fixed scope, early live preview, and direct communication in DE, EN, or RU.",
+        srv_kicker: "Services",
+        srv_title: "Fixed-scope packages",
+        srv_desc: "Clear deliverables, realistic turnaround, and clean handover in Git.",
+        s1_t: "Landing page & business site",
+        s1_p: "Responsive HTML/CSS/JS website for studios, practices, and local businesses in Germany/EU — local fonts, GDPR layout, and Cloudflare launch.",
+        s1_d: "2–4 days",
+        s2_t: "Calculators, matchers & checklists",
+        s2_p: "Interactive estimators, filterable tables, quiz matchers, and browser-saved checklists with crisp PDF print stylesheets.",
+        s2_d: "1–3 days",
+        s3_t: "SEO portals & multilingual setup",
+        s3_p: "Programmatic city and service pages (DE / EN / RU / UK), hreflang, JSON-LD, sitemap, 302 redirects, and privacy-first Umami analytics.",
+        s3_d: "3–7 days",
+        s4_t: "Telegram bots, autoposting & CRM",
+        s4_p: "Python/SQLite bots, GitHub Actions or VPS autoposting, uptime monitors, automated PNG cover generators, and lightweight internal dashboards.",
+        s4_d: "2–5 days",
+        pr_kicker: "Process",
+        pr_title: "Live in four steps",
+        st1_t: "Short brief",
+        st1_p: "We confirm goals, page count, languages, and deadline in one concise written message.",
+        st2_t: "Fixed price & preview",
+        st2_p: "Clear agreement (usually 50/50 or escrow milestones) plus an early live preview in your browser.",
+        st3_t: "Build & QA",
+        st3_p: "Mobile responsiveness, local fonts, SEO structured data, link checks, and fast load times.",
+        st4_t: "Launch & handover",
+        st4_p: "Deploy to your domain (Cloudflare / VPS), Git repository handover, and concise editing guide.",
+        stk_kicker: "Toolbox",
+        stk_title: "Technologies & standards",
+        stk1: "Frontend & SEO",
+        stk2: "Backend & Automation",
+        stk3: "Infra & Deployment",
+        c_title: "Planning a website, fix, or bot?",
+        c_desc: "Share a brief note on what you need and your target date. I will reply with a clear scope, timeline, and fixed quote. Based in Germany/EU — SEPA, PayPal, or platform escrow.",
+        copy: "Copy",
+        copied: "Copied",
+        c_note: "Pre-launch note: set your Telegram handle in CONTACT_CONFIG, enable Email Routing for hallo@klarbuild.eu, and fill in the placeholders inside legal.html (Impressum / Privacy).",
+        foot_left: "Web development, SEO & automation",
+        foot_imp: "Impressum",
+        foot_priv: "Privacy",
+        foot_right: "Local fonts (GDPR)"
+      },
+      ru: {
+        page_title: `${BRAND_CONFIG.name} — сайты, SEO и автоматизация из Германии`,
+        page_desc: "Независимая студия быстрых сайтов, программного SEO, интерактивных калькуляторов, Telegram-ботов и автоматизации на Python. DSGVO-готовые решения без ежемесячных подписок.",
+        brand_sub: "Web · SEO · Automation",
+        nav_projects: "Проекты",
+        nav_services: "Услуги",
+        nav_process: "Процесс",
+        nav_stack: "Стек",
+        nav_cta: "Связаться",
+        hero_eyebrow: "Германия · Независимая веб-студия",
+        hero_title_html: "Быстрые сайты, <em>чистое SEO</em> и автоматизация без лишнего.",
+        hero_sub: "Проектирую и собираю лёгкие лендинги, мультиязычные SEO-порталы, интерактивные калькуляторы, Telegram-ботов и инструменты на Python. Локальные шрифты под немецкий DSGVO и запуск на Cloudflare или VPS.",
+        hero_cta_1: "Смотреть проекты",
+        hero_cta_2: "Обсудить задачу",
+        hero_cta_pdf: "PDF-портфолио",
+        dos_head: "Профиль студии",
+        dos_status: "Свободно",
+        dos_k1: "Локация",
+        dos_v1: "Германия / Remote EU",
+        dos_k2: "Языки",
+        dos_k3: "Фокус",
+        dos_v3: "Web, SEO, боты и CRM",
+        dos_k4: "Сроки",
+        dos_v4: "2–5 рабочих дней",
+        dos_k5: "Оплата",
+        dos_v5: "Фикс · SEPA / PayPal",
+        m1: "Запущенных собственных доменов в Германии и ЕС",
+        m2: "Контентная и SEO-страница (115 HTML с редиректами)",
+        m3: "Языка интерфейсов и SEO: DE, EN, RU, UK",
+        m4: "Ежемесячной платы за конструктор или тяжёлую CMS",
+        proj_kicker: "Избранные кейсы",
+        proj_title: "Живые порталы, боты и инструменты",
+        proj_desc: "Не учебные макеты: все три сайта, скрипты автоматизации и локальная CRM созданы для реальной работы.",
+        f_all: "Все (5)",
+        f_web: "Сайты и SEO",
+        f_auto: "Боты и автоматизация",
+        f_tools: "CRM и инструменты",
+        visit_site: "Открыть сайт →",
+        stack_label: "Внутренняя платформа",
+        local_tool_label: "Локальный инструмент",
+        p3_title: "TarifStart — немецкий портал сравнения тарифов",
+        p3_desc: "Отдельный бренд на немецком для сравнения электричества, газа, интернета и связи с собственной цветовой темой на общем Python-движке.",
+        p3_list: [
+          "33 HTML-файла (21 контентная/юр. страница + 11 редиректов <code>/go/</code>): <em>Stromkostenrechner</em>, <em>Internet-Tarif-Finder</em>, <em>Umzugs-Checkliste</em>",
+          "Единый реестр офферов (<code>data/offers.json</code>) обновляет ссылки сразу на всех сайтах и в ботах",
+          "Локализованные разделы (<em>Impressum</em>, <em>Datenschutz</em>, <em>Affiliate-Hinweis</em>) и аналитика Umami без cookie-баннера"
+        ],
+        p2_title: "GermanyCheck — трёхъязычный портал и калькуляторы",
+        p2_desc: "Калькуляторы электричества и интернета, чеклист переезда, 18 гайдов и 24 программные SEO-страницы по 8 городам Германии.",
+        p2_list: [
+          "75 HTML-файлов в сборке (63 контентные/юр. страницы + 11 редиректов <code>/go/</code>)",
+          "<code>hreflang</code> + <code>x-default</code>, <code>canonical</code>, <code>JSON-LD</code> (<code>Article</code> + <code>FAQPage</code>), аналитика Umami без cookies",
+          "Telegram-бот на Python + SQLite (RU/EN/UK), автопостинг в <code>@germanycheck_de</code>, генератор Pinterest-карточек (1000×1500)"
+        ],
+        p1_title: "«По пунктам» — подборщик инструментов для малого бизнеса в ЕС",
+        p1_desc: "Справочник для русскоязычных мастеров в Европе: подбор программ, чек-листы, скрипты, 5 страниц стран и Telegram-экосистема.",
+        p1_list: [
+          "Подборщик за 3 вопроса, фильтруемая таблица (18 программ), 8 чек-листов с <code>localStorage</code> и печатью в PDF",
+          "5 SEO-страниц стран (Python-генератор), <code>JSON-LD</code>, <code>sitemap.xml</code>, 18 редиректов <code>/go/&lt;id&gt;</code>",
+          "Локальные шрифты (DSGVO), черновик <code>Impressum (§ 5 DDG)</code>, автопостинг через GitHub Actions и PNG-обложки 1200×675"
+        ],
+        p4_title: "Мультисайтовый генератор, мониторинг и AI-контент",
+        p4_desc: "Собственный статический генератор на чистом Python и лёгкий VPS-стек на 4 GB RAM с авто-SSL, аналитикой и приватным админ-ботом.",
+        p4_list: [
+          "<code>scripts/network.py</code> (~1 178 строк) собирает новые сайты, страницы городов, редиректы и <code>Caddyfile</code> одной командой",
+          "Docker Compose + Caddy + Umami (Postgres) + <code>n8n</code>-пайплайн и <code>scripts/ai_writer.py</code>",
+          "Приватный админ-бот (<code>admin_bot.py</code>): проверка HTTP/SSL, статистика SQLite, очередь постов, алерты аптайма и RSS-радар"
+        ],
+        p5_title: "Мини-CRM для партнёрских программ и заявок",
+        p5_desc: "Локальное веб-приложение без облака и подписок: учёт 23 программ, статусы, напоминания, шаблоны заявок и экспорт.",
+        p5_list: [
+          "Стандартная библиотека Python (<code>server.py</code>), база <code>partners.json</code>, запуск в 1 клик на macOS",
+          "Готовые шаблоны заявок DE / EN / RU с копированием, вкладки <em>Фокус / Сетки / Все</em>",
+          "Экспорт в CSV для Excel и готовый генератор фильтра для Gmail"
+        ],
+        princ_kicker: "Принципы работы",
+        princ_title: "Почему не конструктор?",
+        princ1_t: "DSGVO изначально",
+        princ1_p: "Локальные шрифты вместо Google Fonts, без лишних cookies, готовая структура под Impressum (§ 5 DDG) и приватная аналитика Umami.",
+        princ2_t: "Код в вашей собственности",
+        princ2_p: "Чистый HTML/CSS/JS и Python целиком принадлежат вам. Хостинг статики на Cloudflare Workers обычно стоит 0 € в месяц.",
+        princ3_t: "Скорость и ясность",
+        princ3_p: "Без долгих агентских процессов: короткий бриф, фиксированный объём, ранний предпросмотр в браузере и прямая связь на DE, EN или RU.",
+        srv_kicker: "Услуги",
+        srv_title: "Понятные форматы под ключ",
+        srv_desc: "Фиксированный объём, реальные сроки и передача всех исходников в Git.",
+        s1_t: "Лендинг или сайт-визитка",
+        s1_p: "Адаптивный HTML/CSS/JS-сайт для мастеров, студий и малого бизнеса в Германии/ЕС — локальные шрифты, DSGVO-структура и выкладка на Cloudflare.",
+        s1_d: "2–4 дня",
+        s2_t: "Калькуляторы, квизы и чек-листы",
+        s2_p: "Интерактивные подборщики тарифов и услуг, фильтруемые таблицы и чек-листы с сохранением в браузере и печатью в PDF.",
+        s2_d: "1–3 дня",
+        s3_t: "SEO-порталы и мультиязычность",
+        s3_p: "Программные страницы под города и услуги (DE / EN / RU / UK), hreflang, JSON-LD, sitemap, 302-редиректы и аналитика Umami.",
+        s3_d: "3–7 дней",
+        s4_t: "Telegram-боты, автопостинг и CRM",
+        s4_p: "Боты на Python/SQLite, автопостинг через GitHub Actions или VPS, мониторинг аптайма, генератор PNG-карточек и лёгкие внутренние панели.",
+        s4_d: "2–5 дней",
+        pr_kicker: "Процесс",
+        pr_title: "Четыре шага до запуска",
+        st1_t: "Короткий бриф",
+        st1_p: "Согласуем цель, страницы, языки и срок в одном коротком сообщении.",
+        st2_t: "Фикс-цена и черновик",
+        st2_p: "Договорённость по оплате (обычно 50/50 или этапы биржи) и ранний рабочий показ в браузере.",
+        st3_t: "Сборка и проверка",
+        st3_p: "Адаптив под мобильные, локальные шрифты, SEO-разметка, проверка ссылок и скорости.",
+        st4_t: "Запуск и передача",
+        st4_p: "Публикация на вашем домене (Cloudflare / VPS), код в Git и короткая инструкция.",
+        stk_kicker: "Инструменты",
+        stk_title: "Технологии и стандарты",
+        stk1: "Фронтенд и SEO",
+        stk2: "Бэкенд и автоматизация",
+        stk3: "Инфраструктура и деплой",
+        c_title: "Нужен сайт, доработка или бот?",
+        c_desc: "Напишите коротко задачу и желаемый срок. Отвечу с предложением по решению, срокам и фиксированной цене. Германия/ЕС — оплата SEPA, PayPal или через биржу.",
+        copy: "Копировать",
+        copied: "Готово",
+        c_note: "Перед запуском: впишите свой Telegram в CONTACT_CONFIG, включите пересылку для hallo@klarbuild.eu (Cloudflare Email Routing) и заполните заглушки в legal.html (Impressum / Datenschutz).",
+        foot_left: "Веб-разработка, SEO и автоматизация",
+        foot_imp: "Impressum",
+        foot_priv: "Datenschutz",
+        foot_right: "Локальные шрифты (DSGVO)"
+      }
+    };
+
+    let currentLang = localStorage.getItem("klarbuild_lang_v1") || "de";
+    if (!I18N[currentLang]) currentLang = "de";
+
+    function applyLang(lang) {
+      currentLang = lang;
+      localStorage.setItem("klarbuild_lang_v1", lang);
+      document.documentElement.lang = lang;
+      const dict = I18N[lang];
+      document.title = dict.page_title;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute("content", dict.page_desc);
+      const heroTitle = document.getElementById("hero-title");
+      if (heroTitle) heroTitle.innerHTML = dict.hero_title_html;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-list]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-list");
+        if (Array.isArray(dict[key])) {
+          el.innerHTML = dict[key].map((item) => `<li>${item}</li>`).join("");
+        }
+      });
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === lang ? "true" : "false");
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.getAttribute("data-lang")));
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-filter");
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        document.querySelectorAll(".case-item").forEach((card) => {
+          const cats = (card.getAttribute("data-cat") || "").split(/\s+/);
+          card.hidden = filter !== "all" && !cats.includes(filter);
+        });
+      });
+    });
+
+    document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const target = document.getElementById(btn.getAttribute("data-copy-target"));
+        if (!target) return;
+        const text = target.textContent.trim();
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (_) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        const dict = I18N[currentLang];
+        btn.textContent = dict.copied;
+        setTimeout(() => { btn.textContent = dict.copy; }, 1600);
+      });
+    });
+
+    applyLang(currentLang);
+  </script>
+</body>
+</html>
