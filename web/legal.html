@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Impressum &amp; Datenschutz — Klarbuild (Entwurf)</title>
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+  <title>Impressum &amp; Datenschutz — Klarbuild</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fonts/fonts.css">
   <style>
@@ -150,7 +151,7 @@
 
   <main class="container">
     <div class="notice">
-      <strong>Entwurf (noindex):</strong> Vor dem öffentlichen Launch alle <span class="placeholder">[Platzhalter]</span> durch echte, ladungsfähige Angaben ersetzen (z. B. Ihren Impressumsservice / c/o-Adresse), rechtlich prüfen (z. B. via eRecht24 / IT-Recht Kanzlei) und erst danach <code>meta name="robots"</code> entfernen.
+      <strong>Vorläufiger Hinweis (noindex):</strong> Dies ist ein vorläufiges Impressum. Die vollständige ladungsfähige Anschrift wird in Kürze ergänzt. Diese Seite ist für Suchmaschinen gesperrt (<code>noindex, nofollow</code>).
     </div>
 
     <h1>Impressum &amp; Datenschutz</h1>
@@ -159,24 +160,19 @@
     <section id="impressum">
       <h2>Impressum (Angaben gemäß § 5 DDG)</h2>
       <p>
-        <span class="placeholder">[Vor- und Nachname / Einzelunternehmen]</span><br>
+        <span class="js-owner" data-b64="RWthdGVyaW5hIFNodXZhbG92YQ=="></span><br>
         Klarbuild<br>
-        <span class="placeholder">[Straße Hausnummer / c/o Impressumsservice]</span><br>
-        <span class="placeholder">[PLZ Ort]</span><br>
+        <span class="placeholder">[Anschrift folgt in Kürze]</span><br>
         Deutschland
       </p>
       <h3>Kontakt</h3>
       <p>
-        E-Mail: <a href="mailto:hallo@klarbuild.eu">hallo@klarbuild.eu</a><br>
-        Telefon: <span class="placeholder">[Optional / gemäß § 5 DDG zügige Erreichbarkeit sicherstellen]</span>
-      </p>
-      <h3>Umsatzsteuer-Hinweis</h3>
-      <p>
-        <span class="placeholder">[Falls zutreffend: Kleinunternehmer gemäß § 19 UStG — es wird keine Umsatzsteuer ausgewiesen. Oder USt-IdNr. ergänzen.]</span>
+        E-Mail: <a href="mailto:hallo@klarbuild.eu">hallo@klarbuild.eu</a>
       </p>
       <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
       <p>
-        <span class="placeholder">[Vor- und Nachname, Anschrift wie oben]</span>
+        <span class="js-owner" data-b64="RWthdGVyaW5hIFNodXZhbG92YQ=="></span><br>
+        Kontakt: <a href="mailto:hallo@klarbuild.eu">hallo@klarbuild.eu</a>
       </p>
     </section>
 
@@ -185,7 +181,8 @@
 
       <h3>1. Verantwortliche Stelle</h3>
       <p>
-        <span class="placeholder">[Vor- und Nachname, Anschrift wie im Impressum]</span><br>
+        <span class="js-owner" data-b64="RWthdGVyaW5hIFNodXZhbG92YQ=="></span><br>
+        Klarbuild<br>
         E-Mail: <a href="mailto:hallo@klarbuild.eu">hallo@klarbuild.eu</a>
       </p>
 
@@ -224,5 +221,12 @@
       © 2026 Klarbuild · <a href="index.html">Startseite</a>
     </div>
   </footer>
+  <script>
+    document.querySelectorAll('.js-owner').forEach(function (el) {
+      if (el.dataset.b64) {
+        el.textContent = atob(el.dataset.b64);
+      }
+    });
+  </script>
 </body>
 </html>
