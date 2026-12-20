@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet">
   <title>Impressum &amp; Datenschutz — Klarbuild</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="fonts/fonts.css">
@@ -150,10 +151,6 @@
   </header>
 
   <main class="container">
-    <div class="notice">
-      <strong>Vorläufiger Hinweis (noindex):</strong> Dies ist ein vorläufiges Impressum. Die vollständige ladungsfähige Anschrift wird in Kürze ergänzt. Diese Seite ist für Suchmaschinen gesperrt (<code>noindex, nofollow</code>).
-    </div>
-
     <h1>Impressum &amp; Datenschutz</h1>
     <p class="sub">klarbuild.eu · Stand: Dezember 2026</p>
 
@@ -162,27 +159,36 @@
       <p>
         <span class="js-owner" data-b64="RWthdGVyaW5hIFNodXZhbG92YQ=="></span><br>
         Klarbuild<br>
-        <span class="placeholder">[Anschrift folgt in Kürze]</span><br>
+        <span class="js-b64" data-b64="V8O8cnR0ZW1iZXJnaXNjaGUgU3RyLiA1"></span><br>
+        <span class="js-b64" data-b64="MTA3MDcgQmVybGlu"></span><br>
         Deutschland
       </p>
       <h3>Kontakt</h3>
       <p>
-        E-Mail: <a href="mailto:hallo@klarbuild.eu">hallo@klarbuild.eu</a>
+        E-Mail: <a href="mailto:hallo@klarbuild.eu">hallo@klarbuild.eu</a><br>
+        Telegram: <a href="https://t.me/klarbuild" rel="noopener noreferrer nofollow">@klarbuild</a>
+      </p>
+      <h3>Umsatzsteuer-Hinweis</h3>
+      <p>
+        Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).
       </p>
       <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
       <p>
         <span class="js-owner" data-b64="RWthdGVyaW5hIFNodXZhbG92YQ=="></span><br>
+        <span class="js-b64" data-b64="V8O8cnR0ZW1iZXJnaXNjaGUgU3RyLiA1LCAxMDcwNyBCZXJsaW4="></span><br>
         Kontakt: <a href="mailto:hallo@klarbuild.eu">hallo@klarbuild.eu</a>
       </p>
     </section>
 
     <section id="privacy">
-      <h2>Datenschutzerklärung (DSGVO-Entwurf)</h2>
+      <h2>Datenschutzerklärung</h2>
 
       <h3>1. Verantwortliche Stelle</h3>
       <p>
         <span class="js-owner" data-b64="RWthdGVyaW5hIFNodXZhbG92YQ=="></span><br>
         Klarbuild<br>
+        <span class="js-b64" data-b64="V8O8cnR0ZW1iZXJnaXNjaGUgU3RyLiA1"></span><br>
+        <span class="js-b64" data-b64="MTA3MDcgQmVybGlu"></span><br>
         E-Mail: <a href="mailto:hallo@klarbuild.eu">hallo@klarbuild.eu</a>
       </p>
 
@@ -222,9 +228,18 @@
     </div>
   </footer>
   <script>
-    document.querySelectorAll('.js-owner').forEach(function (el) {
+    function decodeB64Utf8(b64) {
+      var bin = atob(b64);
+      if (window.TextDecoder) {
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder('utf-8').decode(bytes);
+      }
+      return decodeURIComponent(escape(bin));
+    }
+    document.querySelectorAll('.js-owner, .js-b64').forEach(function (el) {
       if (el.dataset.b64) {
-        el.textContent = atob(el.dataset.b64);
+        el.textContent = decodeB64Utf8(el.dataset.b64);
       }
     });
   </script>
