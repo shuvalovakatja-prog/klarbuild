@@ -295,6 +295,25 @@
       color: var(--accent);
       background: var(--surface);
     }
+    .btn-bonus {
+      background: var(--sage-soft);
+      border-color: rgba(43, 88, 66, 0.36);
+      color: var(--sage);
+    }
+    .btn-bonus:hover {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fffdf8;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(43, 88, 66, 0.22);
+    }
+    .bonus-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
     .btn-sm { padding: 8px 14px; font-size: 13px; }
 
     /* Hero with subtle drafting grid */
@@ -1423,9 +1442,9 @@
     .service-rows { border-top: 1px solid var(--ink); }
     .service-row {
       display: grid;
-      grid-template-columns: 44px minmax(220px, 0.9fr) minmax(0, 1.5fr) 152px;
+      grid-template-columns: 44px minmax(220px, 0.9fr) minmax(0, 1.5fr) minmax(156px, auto);
       gap: 22px;
-      align-items: baseline;
+      align-items: center;
       padding: 22px 10px;
       border-bottom: 1px solid var(--line-strong);
       transition: background 0.2s, padding-left 0.25s var(--ease);
@@ -1443,6 +1462,12 @@
       color: var(--ink);
     }
     .service-row p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+    .service-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
     .service-time {
       font-family: var(--mono);
       font-size: 12px;
@@ -1450,6 +1475,20 @@
       color: var(--accent);
       text-align: right;
       white-space: nowrap;
+    }
+    .service-cta {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      border-bottom: 1px dashed var(--line-strong);
+      padding-bottom: 1px;
+      white-space: nowrap;
+      transition: color 0.18s, border-color 0.18s;
+    }
+    .service-cta:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
     }
 
     /* Interactive Checkbox Calculator */
@@ -1928,6 +1967,55 @@
       color: #b8aa98;
       margin-bottom: 2px;
     }
+    .contact-link {
+      color: #fffdf8;
+      border-bottom: 1px dashed rgba(245, 241, 232, 0.35);
+      padding-bottom: 1px;
+      transition: color 0.16s, border-color 0.16s;
+    }
+    .contact-link:hover {
+      color: #f3c6cf;
+      border-bottom-color: #f3c6cf;
+    }
+    .personal-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      margin-top: 22px;
+      padding: 14px 16px;
+      border: 1px solid var(--dark-line);
+      border-left: 3px solid var(--brass);
+      background: rgba(255, 253, 248, 0.035);
+      border-radius: 4px;
+    }
+    .personal-monogram {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(213, 180, 130, 0.55);
+      background: rgba(140, 109, 63, 0.16);
+      color: #e6cfa7;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+    .personal-note-body strong {
+      display: block;
+      font-size: 13.5px;
+      color: #fffdf8;
+      margin-bottom: 3px;
+    }
+    .personal-note-body p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #cfc6ba;
+    }
     .copy-btn {
       border: 1px solid rgba(245, 241, 232, 0.3);
       background: transparent;
@@ -2082,6 +2170,71 @@
       height: 1px;
       overflow: hidden;
     }
+    .bonus-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 13px;
+      margin: 14px 0 12px;
+      background: var(--sage-soft);
+      border: 1px solid rgba(43, 88, 66, 0.3);
+      border-left: 3px solid var(--sage);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .bonus-box:hover {
+      border-color: rgba(43, 88, 66, 0.55);
+    }
+    .bonus-box.is-checked {
+      background: #dcebe3;
+      border-color: var(--sage);
+    }
+    .bonus-box.is-highlighted {
+      animation: bonusPulse 1.1s var(--ease);
+    }
+    @keyframes bonusPulse {
+      0% { box-shadow: 0 0 0 0 rgba(43, 88, 66, 0.42); }
+      65% { box-shadow: 0 0 0 8px rgba(43, 88, 66, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(43, 88, 66, 0); }
+    }
+    .bonus-box input {
+      margin-top: 3px;
+      accent-color: var(--sage);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .bonus-content {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 12.5px;
+      line-height: 1.42;
+      color: var(--ink-soft);
+    }
+    .bonus-title-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .bonus-badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: var(--sage);
+      color: #fffdf8;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
     .consent-row {
       display: flex;
       align-items: flex-start;
@@ -2122,8 +2275,31 @@
       flex-wrap: wrap;
     }
     .form-submit-row .btn { flex: 1 1 200px; }
+    .no-contract-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      background: var(--bg-warm);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--ink-soft);
+    }
+    .no-contract-note svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--sage);
+    }
+    .no-contract-note strong {
+      color: var(--ink);
+    }
     .form-hint {
-      margin: 10px 0 0;
+      margin: 8px 0 0;
       font-size: 11.5px;
       color: var(--ink-muted);
       line-height: 1.45;
@@ -2202,7 +2378,7 @@
       .case-card.span-2.reverse .case-body { order: 0; }
       .cases-grid { grid-template-columns: 1fr; }
       .calc-summary { position: static; }
-      .service-row { grid-template-columns: 36px 1fr auto; gap: 10px 14px; }
+      .service-row { grid-template-columns: 36px 1fr auto; gap: 10px 14px; align-items: baseline; }
       .service-row p { grid-column: 2 / -1; }
       .principles-grid, .stack-grid { grid-template-columns: 1fr; }
       .ledger-strip, .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2211,13 +2387,14 @@
     }
     @media (max-width: 640px) {
       .container { padding: 0 16px; }
+      .topbar-inner { gap: 8px; }
       .hero { padding: 44px 0 0; }
       .section { padding: 52px 0; }
       .ledger-strip, .steps-grid { grid-template-columns: 1fr; gap: 18px; }
       .calc-options, .form-grid { grid-template-columns: 1fr; }
       .gc-stage { grid-template-columns: 1fr; }
       .gc-pin { display: none; }
-      .service-row { grid-template-columns: 1fr auto; padding: 18px 0; }
+      .service-row { grid-template-columns: 1fr auto; padding: 18px 0; align-items: start; }
       .service-row:hover { padding-left: 0; background: transparent; }
       .service-idx { display: none; }
       .service-row p { grid-column: 1 / -1; }
@@ -2225,8 +2402,22 @@
       .inquiry-card { padding: 20px 16px; }
       .case-body { padding: 20px 18px; }
       .case-visual { padding: 16px; min-height: 220px; }
-      .topbar-actions .btn-primary { display: none; }
+      .topbar-actions { gap: 7px; }
+      .topbar-actions .btn-primary {
+        padding: 7px 11px;
+        font-size: 12px;
+      }
+      .lang-btn {
+        padding: 3px 7px;
+        font-size: 10.5px;
+      }
       .brand-sub { display: none; }
+    }
+    @media (max-width: 400px) {
+      .brand-name { font-size: 17px; }
+      .brand-mark, .brand-mark svg { width: 26px; height: 26px; }
+      .topbar-actions .btn-primary { padding: 6px 9px; font-size: 11.5px; }
+      .lang-btn { padding: 3px 5.5px; font-size: 10px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2300,13 +2491,16 @@
             <div class="hero-cta">
               <a class="btn btn-primary" href="#calculator" data-i18n="hero_cta_calc">Preis berechnen →</a>
               <a class="btn btn-secondary" href="#projects" data-i18n="hero_cta_1">Ausgewählte Arbeiten</a>
-              <button type="button" class="btn btn-ghost" onclick="window.print()" data-i18n="hero_cta_pdf">PDF-Portfolio</button>
+              <button type="button" class="btn btn-bonus" id="hero-bonus-btn" data-bonus-trigger>
+                <span class="bonus-dot" aria-hidden="true"></span>
+                <span data-i18n="hero_cta_bonus">Gratis Digital-Check</span>
+              </button>
             </div>
             <div class="hero-quick-links">
               <span data-i18n="hero_quick_lbl">Direkt starten:</span>
-              <a href="#contact" data-i18n="hero_quick_form">Projektanfrage senden</a>
-              <a href="#calculator" data-preset-jump="business" data-i18n="hero_quick_biz">Business-Website (740 €)</a>
-              <a href="#calculator" data-preset-jump="bot" data-i18n="hero_quick_bot">Telegram-Bot (470 €)</a>
+              <a href="#calculator" data-preset-jump="widget" data-i18n="hero_quick_widget">Rechner / Anpassung (190 €)</a>
+              <a href="#calculator" data-preset-jump="landing" data-i18n="hero_quick_landing">Landingpage (350 €)</a>
+              <a href="#calculator" data-preset-jump="bot_only" data-i18n="hero_quick_bot">Telegram-Bot (320 €)</a>
             </div>
           </div>
 
@@ -2335,6 +2529,10 @@
               <div class="dossier-row">
                 <span class="dossier-key" data-i18n="dos_k5">Abrechnung</span>
                 <span class="dossier-val" data-i18n="dos_v5">Festpreis · ohne USt. (§ 19 UStG)</span>
+              </div>
+              <div class="dossier-row">
+                <span class="dossier-key" data-i18n="dos_k6">Zusammenarbeit</span>
+                <span class="dossier-val" data-i18n="dos_v6">Direkt 1:1 (persönlich)</span>
               </div>
             </div>
             <div class="dossier-cta">
@@ -2731,19 +2929,28 @@
             <span class="service-idx">01</span>
             <h3 data-i18n="s1_t">Landingpage &amp; Business-Website</h3>
             <p data-i18n="s1_p">Mobile Website mit Anfrageformular, Basis-SEO, lokalen Schriften (DSGVO) und Cloudflare-Launch — ohne Baukasten-Abos.</p>
-            <span class="service-time" data-i18n="s1_d">ab 350 € · 2–4 WT</span>
+            <div class="service-meta">
+              <span class="service-time" data-i18n="s1_d">ab 350 € · 2–4 WT</span>
+              <a class="service-cta" href="#calculator" data-preset-jump="landing" data-i18n="srv_cta">Im Rechner →</a>
+            </div>
           </div>
           <div class="service-row reveal">
             <span class="service-idx">02</span>
             <h3 data-i18n="s2_t">Rechner, Quiz &amp; schnelle Anpassungen</h3>
             <p data-i18n="s2_p">Interaktive Preis-/Tarif-Rechner, Checklisten mit PDF-Druck sowie gezielte Verbesserungen an Ihrer bestehenden Website.</p>
-            <span class="service-time" data-i18n="s2_d">ab 190 € · 1–2 WT</span>
+            <div class="service-meta">
+              <span class="service-time" data-i18n="s2_d">ab 190 € · 1–2 WT</span>
+              <a class="service-cta" href="#calculator" data-preset-jump="widget" data-i18n="srv_cta">Im Rechner →</a>
+            </div>
           </div>
           <div class="service-row reveal">
             <span class="service-idx">03</span>
             <h3 data-i18n="s3_t">Telegram-Bots &amp; Autoposting</h3>
             <p data-i18n="s3_p">Python/SQLite-Bots für Anfragen und Menüs, automatische Kanal-Posts mit PNG-Karten und startklarer Server-Launch.</p>
-            <span class="service-time" data-i18n="s3_d">ab 320 € · 2–4 WT</span>
+            <div class="service-meta">
+              <span class="service-time" data-i18n="s3_d">ab 320 € · 2–4 WT</span>
+              <a class="service-cta" href="#calculator" data-preset-jump="bot_only" data-i18n="srv_cta">Im Rechner →</a>
+            </div>
           </div>
         </div>
       </div>
@@ -2892,21 +3099,21 @@
               <div class="contact-row">
                 <div class="contact-row-info">
                   <span class="contact-row-label">Telegram</span>
-                  <span id="contact-tg">@klarbuild</span>
+                  <a id="contact-tg" class="contact-link" href="https://t.me/klarbuild" target="_blank" rel="noopener noreferrer">@klarbuild</a>
                 </div>
                 <button type="button" class="copy-btn" data-copy-target="contact-tg" data-i18n="copy">Kopieren</button>
               </div>
               <div class="contact-row">
                 <div class="contact-row-info">
                   <span class="contact-row-label">E-Mail</span>
-                  <span id="contact-email">hallo@klarbuild.eu</span>
+                  <a id="contact-email" class="contact-link" href="mailto:hallo@klarbuild.eu">hallo@klarbuild.eu</a>
                 </div>
                 <button type="button" class="copy-btn" data-copy-target="contact-email" data-i18n="copy">Kopieren</button>
               </div>
               <div class="contact-row">
                 <div class="contact-row-info">
                   <span class="contact-row-label">GitHub</span>
-                  <span id="contact-gh">github.com/shuvalovakatja-prog</span>
+                  <a id="contact-gh" class="contact-link" href="https://github.com/shuvalovakatja-prog" target="_blank" rel="noopener noreferrer">github.com/shuvalovakatja-prog</a>
                 </div>
                 <button type="button" class="copy-btn" data-copy-target="contact-gh" data-i18n="copy">Kopieren</button>
               </div>
@@ -2916,11 +3123,18 @@
               <span>SEPA · PayPal · Escrow</span>
               <span data-i18n="c_trust_loc">Standort Deutschland / EU</span>
             </div>
+            <div class="personal-note">
+              <span class="personal-monogram" aria-hidden="true">KB</span>
+              <div class="personal-note-body">
+                <strong data-i18n="pers_title">Direktkontakt — kein Agentur-Apparat</strong>
+                <p data-i18n="pers_text">Ich konzipiere, programmiere und starte jedes Projekt persönlich. Sie sprechen direkt mit der Person, die Ihren Code schreibt — klar, ruhig und ohne Zwischenschichten.</p>
+              </div>
+            </div>
           </div>
 
           <div class="inquiry-card">
             <h3 data-i18n="form_title">Anfrageformular</h3>
-            <p class="inquiry-sub" data-i18n="form_sub">Unverbindlich &amp; ohne Tracking — Antwort in der Regel innerhalb eines Werktags.</p>
+            <p class="inquiry-sub" data-i18n="form_sub">Unverbindliche Anfrage — kein Vertragsabschluss, keine Zahlungspflicht. Antwort in der Regel innerhalb von 24 Stunden.</p>
 
             <div class="attached-estimate" id="attached-estimate" hidden>
               <div class="attached-estimate-head">
@@ -2967,7 +3181,7 @@
                   <select id="f-timeline" name="timeline">
                     <option value="flex" data-i18n="tl_flex">Flexibel (2–4 Wochen)</option>
                     <option value="soon" data-i18n="tl_soon">Bald (1–2 Wochen)</option>
-                    <option value="urgent" data-i18n="tl_urgent">Dringend (Express)</option>
+                    <option value="urgent" data-i18n="tl_urgent">Dringend (nach Absprache)</option>
                   </select>
                 </div>
               </div>
@@ -2977,6 +3191,17 @@
                 <textarea id="f-message" name="message" required data-i18n-ph="ph_message" placeholder="Was soll entstehen? (z. B. Website für Studio, Rechner, Telegram-Bot, Sprachen, bestehender Link...)"></textarea>
               </div>
 
+              <label class="bonus-box" id="bonus-box" for="f-bonus">
+                <input id="f-bonus" name="bonus_tool_check" type="checkbox">
+                <span class="bonus-content">
+                  <span class="bonus-title-line">
+                    <span class="bonus-badge" data-i18n="bonus_badge">Gratis</span>
+                    <span data-i18n="bonus_title">Kostenlose Einschätzung passender Digital-Tools</span>
+                  </span>
+                  <span data-i18n="bonus_desc">Auf Wunsch prüfe ich kurz, welche Website-, Buchungs- oder Automatisierungstools wirklich zu Ihrem Betrieb passen — als Geschenk zur Anfrage.</span>
+                </span>
+              </label>
+
               <label class="consent-row">
                 <input id="f-consent" type="checkbox" required>
                 <span id="consent-text">Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung dieser Anfrage verarbeitet werden (<a href="legal.html#privacy" rel="nofollow">Datenschutz</a>).</span>
@@ -2985,9 +3210,16 @@
               <div class="form-error" id="form-error" role="alert" hidden></div>
 
               <div class="form-submit-row">
-                <button type="submit" class="btn btn-primary" id="btn-submit" data-i18n="form_submit">Anfrage erstellen →</button>
+                <button type="submit" class="btn btn-primary" id="btn-submit" data-i18n="form_submit">Unverbindlich anfragen →</button>
               </div>
-              <p class="form-hint" id="form-mode-hint" data-i18n="form_hint_local">Datenschutz-Tipp: Ihre Eingaben verlassen den Browser erst beim Absenden — es wird direkt ein fertiger Text für E-Mail oder Telegram erstellt.</p>
+              <div class="no-contract-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <polyline points="9 12 11 14 15 10"/>
+                </svg>
+                <span id="no-contract-note"><strong>Kein Vertragsabschluss:</strong> Mit dieser Anfrage gehen Sie keine Verpflichtung ein. Sie erhalten zuerst eine kostenlose Einschätzung und ein Festpreis-Angebot (ohne USt., § 19 UStG) innerhalb von 24 Stunden.</span>
+              </div>
+              <p class="form-hint" id="form-mode-hint" data-i18n="form_hint_local">Ohne Server-Speicherung: Es entsteht direkt ein fertiger Entwurf für E-Mail oder Telegram.</p>
             </form>
 
             <div class="form-success" id="form-success" hidden>
@@ -3075,15 +3307,22 @@
       landing: ["landing"],
       business: ["multipage", "calc_addon"],
       bot: ["tg_bot", "autopost"],
+      bot_only: ["tg_bot"],
       widget: ["calc_only"],
       clear: []
     };
 
     document.getElementById("brand-name").textContent = BRAND_CONFIG.name;
     document.getElementById("footer-brand").textContent = BRAND_CONFIG.name;
-    document.getElementById("contact-tg").textContent = CONTACT_CONFIG.telegram;
-    document.getElementById("contact-email").textContent = CONTACT_CONFIG.email;
-    document.getElementById("contact-gh").textContent = CONTACT_CONFIG.github;
+    const tgLink = document.getElementById("contact-tg");
+    tgLink.textContent = CONTACT_CONFIG.telegram;
+    tgLink.href = `https://t.me/${CONTACT_CONFIG.telegram.replace(/^@/, "")}`;
+    const emailLink = document.getElementById("contact-email");
+    emailLink.textContent = CONTACT_CONFIG.email;
+    emailLink.href = `mailto:${CONTACT_CONFIG.email}`;
+    const ghLink = document.getElementById("contact-gh");
+    ghLink.textContent = CONTACT_CONFIG.github;
+    ghLink.href = `https://${CONTACT_CONFIG.github.replace(/^https?:\/\//, "")}`;
 
     // Interactive preview data
     const GC_PREVIEWS = {
@@ -3213,11 +3452,11 @@
         hero_sub: "Ich konzipiere und baue schlanke Landingpages, mehrsprachige SEO-Portale, interaktive Rechner, Telegram-Bots und Python-Tools. Mit lokalen Schriften (DSGVO-freundlich) und Betrieb auf Cloudflare oder einem VPS.",
         hero_cta_calc: "Preis berechnen →",
         hero_cta_1: "Ausgewählte Arbeiten",
-        hero_cta_pdf: "PDF-Portfolio",
+        hero_cta_bonus: "Gratis Digital-Check",
         hero_quick_lbl: "Direkt starten:",
-        hero_quick_form: "Projektanfrage senden",
-        hero_quick_biz: "Business-Website (740 €)",
-        hero_quick_bot: "Telegram-Bot (470 €)",
+        hero_quick_widget: "Rechner / Anpassung (190 €)",
+        hero_quick_landing: "Landingpage (350 €)",
+        hero_quick_bot: "Telegram-Bot (320 €)",
         dos_head: "Studio-Dossier",
         dos_status: "Verfügbar",
         dos_k1: "Standort",
@@ -3229,6 +3468,8 @@
         dos_v4: "2–5 Werktage",
         dos_k5: "Abrechnung",
         dos_v5: "Festpreis · ohne USt. (§ 19 UStG)",
+        dos_k6: "Zusammenarbeit",
+        dos_v6: "Direkt 1:1 (persönlich)",
         dos_from_lbl: "Einstieg ab",
         dos_calc_link: "Zum Preisrechner →",
         m1: "Aktive eigene Domains in Deutschland und der EU",
@@ -3326,6 +3567,7 @@
         s3_t: "Telegram-Bots & Autoposting",
         s3_p: "Python/SQLite-Bots für Anfragen und Menüs, automatische Kanal-Posts mit PNG-Karten und startklarer Server-Launch.",
         s3_d: "ab 320 € · 2–4 WT",
+        srv_cta: "Im Rechner →",
         calc_kicker: "Interaktiver Preisrechner",
         calc_title: "Projekt zusammenstellen & Preis sofort sehen",
         calc_desc: "Wählen Sie Ihr Paket und optionale Extras — ohne versteckte Gebühren für Formular, Basis-SEO oder Launch. Mit einem Klick übernehmen Sie die Auswahl direkt in die Anfrage.",
@@ -3359,6 +3601,7 @@
         sum_days_none: "Wählen Sie ein Paket für die Dauer",
         sum_note: "Unverbindliche Schätzung (Dauer ab Erhalt Ihrer Inhalte). Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung). Den verbindlichen Festpreis erhalten Sie innerhalb von 24 Stunden — größere SEO-Portale & Mini-CRMs auf Anfrage.",
         sum_cta: "Mit dieser Auswahl anfragen →",
+        sum_cta_empty: "Direkt anfragen →",
         sum_copy: "Schätzung kopieren",
         sum_copied: "Schätzung kopiert ✓",
         mob_cta: "Anfragen →",
@@ -3381,8 +3624,14 @@
         c_title: "Website, Rechner oder Bot geplant?",
         c_desc: "Schreiben Sie kurz, was entstehen soll und bis wann. Sie erhalten eine konkrete Einschätzung mit Zeitplan und Festpreis innerhalb von 24 Stunden.",
         c_trust_loc: "Standort Deutschland / EU",
+        pers_title: "Direktkontakt — kein Agentur-Apparat",
+        pers_text: "Ich konzipiere, programmiere und starte jedes Projekt persönlich. Sie sprechen direkt mit der Person, die Ihren Code schreibt — klar, ruhig und ohne Zwischenschichten.",
         form_title: "Anfrageformular",
-        form_sub: "Unverbindlich & ohne Tracking — Antwort in der Regel innerhalb eines Werktags.",
+        form_sub: "Unverbindliche Anfrage — kein Vertragsabschluss, keine Zahlungspflicht. Antwort in der Regel innerhalb von 24 Stunden.",
+        bonus_badge: "Gratis",
+        bonus_title: "Kostenlose Einschätzung passender Digital-Tools",
+        bonus_desc: "Auf Wunsch prüfe ich kurz, welche Website-, Buchungs- oder Automatisierungstools wirklich zu Ihrem Betrieb passen — als Geschenk zur Anfrage.",
+        bonus_brief_line: "Gratis-Bonus: Bitte kostenlose Einschätzung passender Digital-Tools für mein Geschäft beilegen.",
         att_head: "Auswahl aus dem Rechner",
         att_edit: "Ändern",
         att_rm: "Entfernen",
@@ -3399,13 +3648,14 @@
         lbl_timeline: "Zeitplan",
         tl_flex: "Flexibel (2–4 Wochen)",
         tl_soon: "Bald (1–2 Wochen)",
-        tl_urgent: "Dringend (Express)",
+        tl_urgent: "Dringend (nach Absprache)",
         lbl_message: "Kurzbeschreibung *",
         ph_message: "Was soll entstehen? (z. B. Website für Studio, Rechner, Telegram-Bot, Sprachen, bestehender Link...)",
         consent_html: 'Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung dieser Anfrage verarbeitet werden (<a href="legal.html#privacy" rel="nofollow">Datenschutz</a>).',
-        form_submit: "Anfrage erstellen →",
-        form_submit_api: "Anfrage absenden →",
-        form_hint_local: "Datenschutz-Tipp: Ihre Eingaben verlassen den Browser erst beim Absenden — es wird direkt ein fertiger Text für E-Mail oder Telegram erstellt.",
+        form_submit: "Unverbindlich anfragen →",
+        form_submit_api: "Unverbindlich absenden →",
+        no_contract_html: "<strong>Kein Vertragsabschluss:</strong> Mit dieser Anfrage gehen Sie keine Verpflichtung ein. Sie erhalten zuerst eine kostenlose Einschätzung und ein Festpreis-Angebot (ohne USt., § 19 UStG) innerhalb von 24 Stunden.",
+        form_hint_local: "Ohne Server-Speicherung: Es entsteht direkt ein fertiger Entwurf für E-Mail oder Telegram.",
         form_hint_api: "Ihre Angaben werden verschlüsselt zur Bearbeitung Ihrer Anfrage übermittelt.",
         err_required: "Bitte füllen Sie Name, Kontakt, Kurzbeschreibung und die Datenschutz-Einwilligung aus.",
         err_send: "Versand fehlgeschlagen — nutzen Sie alternativ E-Mail oder Telegram-Kopie.",
@@ -3446,11 +3696,11 @@
         hero_sub: "I design and ship lightweight landing pages, multilingual SEO portals, interactive calculators, Telegram bots, and local Python tools. Self-hosted fonts to meet German GDPR expectations, deployed on Cloudflare or a VPS.",
         hero_cta_calc: "Estimate price →",
         hero_cta_1: "Selected work",
-        hero_cta_pdf: "PDF Portfolio",
+        hero_cta_bonus: "Free Digital Check",
         hero_quick_lbl: "Quick start:",
-        hero_quick_form: "Send a project brief",
-        hero_quick_biz: "Business site (€740)",
-        hero_quick_bot: "Telegram bot (€470)",
+        hero_quick_widget: "Calculator / fix (€190)",
+        hero_quick_landing: "Landing page (€350)",
+        hero_quick_bot: "Telegram bot (€320)",
         dos_head: "Studio Dossier",
         dos_status: "Available",
         dos_k1: "Location",
@@ -3462,6 +3712,8 @@
         dos_v4: "2–5 business days",
         dos_k5: "Billing",
         dos_v5: "Fixed price · no VAT (§ 19 UStG)",
+        dos_k6: "Collaboration",
+        dos_v6: "Direct 1-on-1 (personal)",
         dos_from_lbl: "Starting from",
         dos_calc_link: "Open calculator →",
         m1: "Live, self-owned domains across Germany and the EU",
@@ -3559,6 +3811,7 @@
         s3_t: "Telegram bots & autoposting",
         s3_p: "Python/SQLite bots for menus and leads, scheduled channel posts with PNG cards, and turnkey server deployment.",
         s3_d: "from €320 · 2–4 d",
+        srv_cta: "Configure →",
         calc_kicker: "Interactive price calculator",
         calc_title: "Pick a package & see your price live",
         calc_desc: "Choose a core package plus optional extras — inquiry form, basic SEO, and launch are already included. One click attaches your selection to the inquiry form.",
@@ -3592,6 +3845,7 @@
         sum_days_none: "Pick a package for a timeline estimate",
         sum_note: "Non-binding estimate (timeline starts once content is ready). No VAT charged under § 19 UStG (German small-business rule). Fixed quote within 24 hours — larger SEO portals & mini-CRMs on request.",
         sum_cta: "Request quote with this setup →",
+        sum_cta_empty: "Inquire directly →",
         sum_copy: "Copy estimate",
         sum_copied: "Estimate copied ✓",
         mob_cta: "Get a quote →",
@@ -3614,8 +3868,14 @@
         c_title: "Planning a website, fix, or bot?",
         c_desc: "Share a brief note on what you need and your target date. I will reply with a clear scope, timeline, and fixed quote within 24 hours.",
         c_trust_loc: "Based in Germany / EU",
+        pers_title: "Direct 1-on-1 — no agency layers",
+        pers_text: "I design, code, and launch every project myself. You work directly with the person writing your code — clear, calm, and without account managers.",
         form_title: "Project inquiry",
-        form_sub: "No spam, no tracking — typical reply within one business day.",
+        form_sub: "Non-binding inquiry — no contract, no payment obligation. Typical reply within 24 hours.",
+        bonus_badge: "Free",
+        bonus_title: "Free assessment of the right digital tools",
+        bonus_desc: "Optional: I briefly review which website, booking, or automation tools actually fit your business — included free with your inquiry.",
+        bonus_brief_line: "Free bonus: Please include a free assessment of digital tools suited for my business.",
         att_head: "Attached from calculator",
         att_edit: "Edit",
         att_rm: "Remove",
@@ -3632,13 +3892,14 @@
         lbl_timeline: "Timeline",
         tl_flex: "Flexible (2–4 weeks)",
         tl_soon: "Within 1–2 weeks",
-        tl_urgent: "Urgent (Express)",
+        tl_urgent: "Urgent (by arrangement)",
         lbl_message: "Project summary *",
         ph_message: "What are we building? (e.g. studio site, calculator, Telegram bot, languages, current URL...)",
         consent_html: 'I agree that my details may be processed to handle this inquiry (<a href="legal.html#privacy" rel="nofollow">Privacy Policy, DE</a>).',
-        form_submit: "Prepare inquiry →",
-        form_submit_api: "Send inquiry →",
-        form_hint_local: "Privacy-first form: nothing is stored on a server. Submitting prepares a ready-to-send email draft or copyable Telegram brief.",
+        form_submit: "Prepare free inquiry →",
+        form_submit_api: "Request free quote →",
+        no_contract_html: "<strong>No contract concluded:</strong> Submitting this inquiry creates no obligation or payment duty. You will first receive a free assessment and a fixed quote (no VAT, § 19 UStG) within 24 hours.",
+        form_hint_local: "No server storage: creates a ready-to-send draft for email or Telegram right in your browser.",
         form_hint_api: "Your details are sent securely solely to reply to your inquiry.",
         err_required: "Please fill in your name, contact, summary, and accept the privacy notice.",
         err_send: "Delivery failed — please use email or copy the brief for Telegram.",
@@ -3679,11 +3940,11 @@
         hero_sub: "Проектирую и собираю лёгкие лендинги, мультиязычные SEO-порталы, интерактивные калькуляторы, Telegram-ботов и инструменты на Python. Локальные шрифты под немецкий DSGVO и запуск на Cloudflare или VPS.",
         hero_cta_calc: "Рассчитать цену →",
         hero_cta_1: "Смотреть проекты",
-        hero_cta_pdf: "PDF-портфолио",
+        hero_cta_bonus: "Бесплатный Digital-разбор",
         hero_quick_lbl: "Быстрый старт:",
-        hero_quick_form: "Оставить заявку",
-        hero_quick_biz: "Бизнес-сайт (740 €)",
-        hero_quick_bot: "Telegram-бот (470 €)",
+        hero_quick_widget: "Калькулятор / правки (190 €)",
+        hero_quick_landing: "Лендинг (350 €)",
+        hero_quick_bot: "Telegram-бот (320 €)",
         dos_head: "Профиль студии",
         dos_status: "Принимаю заказы",
         dos_k1: "Локация",
@@ -3695,6 +3956,8 @@
         dos_v4: "2–5 рабочих дней",
         dos_k5: "Оплата",
         dos_v5: "Фикс · без НДС (§ 19 UStG)",
+        dos_k6: "Формат работы",
+        dos_v6: "Лично, напрямую (1:1)",
         dos_from_lbl: "Старт от",
         dos_calc_link: "К калькулятору →",
         m1: "Собственных работающих доменов в Германии и ЕС",
@@ -3792,6 +4055,7 @@
         s3_t: "Telegram-боты и автопостинг",
         s3_p: "Боты на Python/SQLite для заявок и меню, автопостинг в канал с PNG-карточками и готовый запуск на сервере.",
         s3_d: "от 320 € · 2–4 дн.",
+        srv_cta: "В калькулятор →",
         calc_kicker: "Интерактивный калькулятор",
         calc_title: "Выберите пакет и сразу увидите цену",
         calc_desc: "Выберите основу и при желании добавьте опции — форма заявки, базовое SEO и запуск уже включены. Одним кликом расчёт перенесётся в заявку.",
@@ -3825,6 +4089,7 @@
         sum_days_none: "Выберите пакет для расчёта срока",
         sum_note: "Предварительная оценка (срок считается после получения материалов). Без НДС — § 19 UStG (Kleinunternehmer). Точную фиксированную цену пришлю за 24 часа — крупные SEO-порталы и мини-CRM по запросу.",
         sum_cta: "Оставить заявку с этим расчётом →",
+        sum_cta_empty: "Написать напрямую →",
         sum_copy: "Скопировать расчёт",
         sum_copied: "Расчёт скопирован ✓",
         mob_cta: "Заявка →",
@@ -3847,8 +4112,14 @@
         c_title: "Нужен сайт, доработка или бот?",
         c_desc: "Коротко опишите задачу и желаемый срок. В течение 24 часов предложу решение, сроки и фиксированную цену.",
         c_trust_loc: "Германия / ЕС",
+        pers_title: "Личный контакт — без агентств и менеджеров",
+        pers_text: "Каждый проект я продумываю, собираю и запускаю лично. Вы общаетесь напрямую с автором кода — спокойно, по делу и на русском, немецком или английском.",
         form_title: "Форма заявки",
-        form_sub: "Без спама и трекинга — обычно отвечаю в течение рабочего дня.",
+        form_sub: "Заявка ни к чему не обязывает — договор не заключается, оплата не требуется. Обычно отвечаю за 24 часа.",
+        bonus_badge: "В подарок",
+        bonus_title: "Бесплатная оценка digital-инструментов под ваш бизнес",
+        bonus_desc: "По желанию коротко разберу, какие решения (сайт, запись, бот, автоматизация) реально подойдут именно вашему бизнесу — бесплатно к заявке.",
+        bonus_brief_line: "Бонус: прошу включить бесплатную оценку digital-инструментов под мой бизнес.",
         att_head: "Выбрано в калькуляторе",
         att_edit: "Изменить",
         att_rm: "Убрать",
@@ -3865,13 +4136,14 @@
         lbl_timeline: "Желаемый срок",
         tl_flex: "Спокойно (2–4 недели)",
         tl_soon: "Скоро (1–2 недели)",
-        tl_urgent: "Срочно (Express)",
+        tl_urgent: "Срочно (по договорённости)",
         lbl_message: "Коротко о задаче *",
         ph_message: "Что нужно сделать? (например: сайт для студии, калькулятор, Telegram-бот, языки, ссылка на текущий сайт...)",
         consent_html: 'Я соглашаюсь на обработку данных для ответа на эту заявку (<a href="legal.html#privacy" rel="nofollow">Datenschutz, DE</a>).',
-        form_submit: "Сформировать заявку →",
-        form_submit_api: "Отправить заявку →",
-        form_hint_local: "Форма без хранения данных на сервере: после нажатия вы получите готовый текст для письма или Telegram.",
+        form_submit: "Получить расчёт бесплатно →",
+        form_submit_api: "Получить расчёт бесплатно →",
+        no_contract_html: "<strong>Договор не заключается:</strong> эта заявка ни к чему не обязывает и не требует оплаты. Сначала вы получите бесплатную оценку и точную фиксированную цену (без НДС, § 19 UStG) в течение 24 часов.",
+        form_hint_local: "Без хранения на сервере: прямо в браузере формируется готовый текст для письма или Telegram.",
         form_hint_api: "Данные отправляются безопасно только для ответа на вашу заявку.",
         err_required: "Заполните, пожалуйста, имя, контакт, описание задачи и отметьте согласие на обработку данных.",
         err_send: "Не удалось отправить — воспользуйтесь почтой или копированием текста для Telegram.",
@@ -3899,10 +4171,11 @@
       if (saved && I18N[saved]) currentLang = saved;
     } catch (_) {}
 
-    const selectedCalc = new Set(CALC_PRESETS.business);
+    const selectedCalc = new Set(CALC_PRESETS.landing);
     let langQty = 1;
-    let attachEstimateToForm = true;
-    let activePreset = "business";
+    let attachEstimateToForm = false;
+    let activePreset = "landing";
+    let userTouchedCalc = false;
 
     let activeCrmView = "focus";
 
@@ -4009,6 +4282,7 @@
             selectedCalc.delete(id);
           }
           activePreset = "";
+          userTouchedCalc = true;
           attachEstimateToForm = selectedCalc.size > 0;
           renderCalculator();
           updateSummary(true);
@@ -4024,6 +4298,7 @@
           selectedCalc.add("multilang");
           attachEstimateToForm = true;
           activePreset = "";
+          userTouchedCalc = true;
           updatePresetButtons();
           renderCalculator();
           updateSummary(true);
@@ -4064,6 +4339,8 @@
           b.addEventListener("click", () => {
             selectedCalc.delete(b.getAttribute("data-rm-opt"));
             activePreset = "";
+            userTouchedCalc = true;
+            if (selectedCalc.size === 0) attachEstimateToForm = false;
             renderCalculator();
           });
         });
@@ -4082,6 +4359,10 @@
 
       document.getElementById("summary-days").textContent =
         est.total > 0 ? dict.sum_days_fmt(est.minDays, est.maxDays) : dict.sum_days_none;
+      const applyBtn = document.getElementById("btn-apply-estimate");
+      if (applyBtn) {
+        applyBtn.textContent = est.lines.length > 0 ? dict.sum_cta : dict.sum_cta_empty;
+      }
 
       // Mobile sticky bar
       document.getElementById("mob-calc-count").textContent = dict.sum_selected(est.count);
@@ -4174,6 +4455,8 @@
       });
       const consent = document.getElementById("consent-text");
       if (consent) consent.innerHTML = dict.consent_html;
+      const noContract = document.getElementById("no-contract-note");
+      if (noContract) noContract.innerHTML = dict.no_contract_html;
 
       const submitBtn = document.getElementById("btn-submit");
       const modeHint = document.getElementById("form-mode-hint");
@@ -4217,10 +4500,46 @@
     }
 
     document.querySelectorAll(".preset-btn[data-preset]").forEach((btn) => {
-      btn.addEventListener("click", () => selectPreset(btn.getAttribute("data-preset")));
+      btn.addEventListener("click", () => {
+        userTouchedCalc = true;
+        selectPreset(btn.getAttribute("data-preset"));
+      });
     });
     document.querySelectorAll("[data-preset-jump]").forEach((link) => {
-      link.addEventListener("click", () => selectPreset(link.getAttribute("data-preset-jump")));
+      link.addEventListener("click", () => {
+        userTouchedCalc = true;
+        selectPreset(link.getAttribute("data-preset-jump"));
+      });
+    });
+
+    // Free digital-tools assessment hook
+    const bonusCb = document.getElementById("f-bonus");
+    const bonusBox = document.getElementById("bonus-box");
+    function syncBonusState() {
+      if (bonusBox && bonusCb) bonusBox.classList.toggle("is-checked", bonusCb.checked);
+    }
+    if (bonusCb) bonusCb.addEventListener("change", syncBonusState);
+    document.querySelectorAll("[data-bonus-trigger]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (bonusCb) {
+          bonusCb.checked = true;
+          syncBonusState();
+        }
+        if (!userTouchedCalc) {
+          attachEstimateToForm = false;
+          document.getElementById("attached-estimate").hidden = true;
+          const bud = document.getElementById("f-budget");
+          if (bud) bud.value = "";
+        }
+        const contact = document.getElementById("contact");
+        if (contact) contact.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (bonusBox) {
+          bonusBox.classList.remove("is-highlighted");
+          void bonusBox.offsetWidth;
+          bonusBox.classList.add("is-highlighted");
+        }
+        setTimeout(() => document.getElementById("f-name").focus({ preventScroll: true }), 550);
+      });
     });
 
     // Portfolio filters with crisp entrance animation
@@ -4349,7 +4668,7 @@
 
     // Calculator actions
     document.getElementById("btn-apply-estimate").addEventListener("click", () => {
-      attachEstimateToForm = true;
+      attachEstimateToForm = selectedCalc.size > 0;
       updateSummary(false);
       document.getElementById("contact").scrollIntoView({ behavior: "smooth", block: "start" });
       setTimeout(() => document.getElementById("f-name").focus({ preventScroll: true }), 550);
@@ -4389,6 +4708,7 @@
       const nameEl = document.getElementById("f-name");
       const contactEl = document.getElementById("f-contact");
       const msgEl = document.getElementById("f-message");
+      const bonusEl = document.getElementById("f-bonus");
       const consentEl = document.getElementById("f-consent");
       const budgetVal = document.getElementById("f-budget").value;
       const timelineSel = document.getElementById("f-timeline");
@@ -4420,6 +4740,9 @@
         msgEl.value.trim()
       ].filter((v) => v !== null);
 
+      if (bonusEl && bonusEl.checked) {
+        parts.push("", dict.bonus_brief_line);
+      }
       if (attachEstimateToForm && est.lines.length) {
         parts.push("", formatEstimateText());
       }
@@ -4444,6 +4767,7 @@
               budget: budgetVal,
               timeline: timelineVal,
               message: msgEl.value.trim(),
+              bonusToolCheck: !!(bonusEl && bonusEl.checked),
               estimate: attachEstimateToForm ? est : null,
               lang: currentLang
             })
